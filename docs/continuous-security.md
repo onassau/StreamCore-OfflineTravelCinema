@@ -1,6 +1,6 @@
 # Continuous security
 
-Source, Git history and artifact scanning use the checksum-pinned security engine of StreamCore with synthetic fixtures. A read-only scheduled audit scans newly available workflow logs. No real credentials or signing material in CI.
+Source, Git history and artifact scanning use the checksum-pinned security engine of StreamCore with synthetic fixtures. A read-only scheduled audit scans newly available workflow logs. No real credentials or release signing material in CI; the [test key](release-process.md#test-builds) signs test builds only.
 
 One rule belongs to this app alone: the manifest must not ask for `android.permission.INTERNET`. Android CI reads the built APK and fails when the permission is there, also when a library brought it in.
 

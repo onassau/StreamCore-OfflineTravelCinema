@@ -117,7 +117,7 @@ Only store what you are allowed to keep.
 
 ![Tested, then signed after approval by the owner, then an update for your installed app.](docs/diagrams/tour/versions.svg)
 
-A test build is a debug build, not a release. Open the newest successful run and download the APK under **Artifacts**; this needs a GitHub login. Every test build has its own temporary signature, so Android will not install it over another one. Removing the app also deletes the films in it.
+A test build is a debug build, not a release. Open the newest successful run and download the APK under **Artifacts**; this needs a GitHub login. All test builds have [the same test signature](docs/release-process.md#test-builds), so a newer one installs over an older one and keeps your films. An older test build with a temporary signature has to be removed once. Removing the app also deletes the films in it.
 
 Needs StreamCore build 122 or later, build 123 for trips and the kids screen, build 124 for titles on another device, and build 126 for trips that fill themselves. [Compatibility per build](https://github.com/onassau/StreamCore/blob/develop/docs/compatibility.md)
 
