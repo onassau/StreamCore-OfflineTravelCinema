@@ -48,6 +48,16 @@ Films are stored in sealed blocks, each film with its own key. Only StreamCore o
 
 [Sealed storage](docs/architecture.md#sealed-storage)
 
+<img src="docs/images/showcase/trip.webp" alt="Packed, checked, on your way. Planning a trip, the departure check and the screen for a child." width="100%">
+
+### Ready for the trip
+
+Say when you leave and how long you are on the road. StreamCore tells whether there is enough to watch and whether it fits. The departure check plays a piece of every title from your device, so you know at home that it works. Then hand over the kids screen: only the titles you chose, and how many episodes still fit before you arrive.
+
+![Plan the trip, check that every title plays, and give your child a simple screen.](docs/diagrams/tour/trip.svg)
+
+This part is in StreamCore, from build 123. [How it works](https://github.com/onassau/StreamCore/blob/develop/docs/offline.md#a-trip)
+
 ### Save locally
 
 Do you want a film as an ordinary file? Switch on **Save locally** in StreamCore, under Settings → Add-ons → Watch without internet. Then it stands at every title that is ready. Your device asks for your screen lock first.
@@ -85,7 +95,7 @@ Only store what you are allowed to keep.
 
 A test build is a debug build, not a release. Open the newest successful run and download the APK under **Artifacts**; this needs a GitHub login. Every test build has its own temporary signature, so Android will not install it over another one. Removing the app also deletes the films in it.
 
-Needs StreamCore build 122 or later. [Compatibility per build](https://github.com/onassau/StreamCore/blob/develop/docs/compatibility.md)
+Needs StreamCore build 122 or later, and build 123 for trips and the kids screen. [Compatibility per build](https://github.com/onassau/StreamCore/blob/develop/docs/compatibility.md)
 
 **What is tested:** both apps together on an Android 14 emulator, with a test server. What still has to be confirmed on a real phone is in the [test overview](docs/testing.md).
 
@@ -93,9 +103,9 @@ Needs StreamCore build 122 or later. [Compatibility per build](https://github.co
 
 ## Where it is going — roadmap
 
-![Now: one device. Next: trips, a simple screen for children, preparing another device. Later: a film night on the TV.](docs/diagrams/tour/roadmap.svg)
+![Now: one device and trips. Next: preparing another device. Later: a film night on the TV.](docs/diagrams/tour/roadmap.svg)
 
-First planning a whole trip with a check before you leave and a simple screen for children. Then preparing the tablet from your own phone, through [Synced Devices Mesh](https://github.com/onassau/StreamCore-SyncedDevicesMesh). Later a film night: a film that is ready at home and plays on the TV without a hitch. These are plans, not claims about what exists.
+Next: preparing the tablet from your own phone, through [Synced Devices Mesh](https://github.com/onassau/StreamCore-SyncedDevicesMesh). Later a film night: a film that is ready at home and plays on the TV without a hitch. These are plans, not claims about what exists.
 
 ## For developers
 

@@ -77,4 +77,34 @@ class OfflineRenderTest:RenderBase(){
         ui.onAllNodesWithTag("offline-tile")[0].performClick();settle(3000);tap("Opties");shot("offline-menu");back();back()
         tap("Instellingen");settle(2000);tap("Add-ons");settle(2000);shot("offline-settings-group");tap("Kijken zonder internet");settle(3000);shot("offline-settings");tree("offline-settings")
     }
+    /** A journey from plan to arrival, and the screen for a child. The check is answered here; playing itself needs a device. */
+    @Test fun travel()=film{
+        link();settle(6000)
+        put(find("MOVIE","Asfaltkoning"),null,OfflineState.READY,1.0,2_400_000_000)
+        put(find("MOVIE","The Lattice 2"),null,OfflineState.LOADING,.64,3_100_000_000)
+        val series=find("SERIES","Silent Orbit")
+        for(n in 1..3)put(Media("silent-$n",DemoProvider.SOURCE,"Silent Orbit S01E0$n",MediaKind.EPISODE,"https://demo.streamcore.invalid/$n.mp4",seriesId=series.id,season=1,episode=n),series,OfflineState.READY,1.0,900_000_000)
+        settle(4000);tap("Bibliotheek");settle(4000);tap("Offline");settle(4000);shot("travel-start");tree("travel-start")
+        ui.onNodeWithTag("offline-plan").performClick();settle(3000)
+        ui.onNode(hasSetTextAction()).performTextReplacement(if(AppLanguage.code=="nl")"Reis naar Oostenrijk" else "Trip to Austria");settle(2000);shot("travel-plan");tree("travel-plan")
+        assertEquals("All that is on its way comes along",5,OfflineTrips.state.value.trip!!.titles.size)
+        OfflineTrips.probe={_,i->OfflineCheck(true,if(i.card.series.isBlank())112*60_000L else 24*60_000L,listOf("nl","en"),i.total)}
+        back();settle(3000);shot("travel-card")
+        ui.onNodeWithTag("offline-departure").performClick();settle(6000);shot("travel-check");tree("travel-check")
+        assertEquals(4,OfflineTrips.state.value.checks.size)
+        put(find("MOVIE","The Lattice 2"),null,OfflineState.READY,1.0,3_100_000_000);settle(6000);shot("travel-check-ready")
+        back();settle(2000)
+        work{OfflineTrips.plan(app,OfflineTrips.state.value.trip!!.copy(departure=System.currentTimeMillis()-60*60_000L,minutes=150))}
+        settle(3000);ui.onNodeWithTag("offline-kids").performClick();settle(3000);shot("travel-kids-setup")
+        ui.onNodeWithTag("kids-start").performClick();settle(4000);shot("travel-kids");tree("travel-kids")
+        assertTrue(KidsMode.on)
+        back();settle(1000);assertTrue("Back does not leave it",KidsMode.on)
+        ui.onAllNodesWithTag("kids-tile").filterToOne(hasAnyDescendant(hasText("Silent Orbit",true)) or hasText("Silent Orbit",true)).performClick();settle(3000);shot("travel-kids-series")
+        back();settle(1000)
+        ui.onNodeWithTag("kids-lock").performClick();settle(500);assertTrue("A tap is not enough",KidsMode.on)
+        shadowOf(app.getSystemService(android.app.KeyguardManager::class.java)).setIsDeviceSecure(true)
+        ui.onNodeWithTag("kids-lock").performClick();settle(500);assertTrue("Only after the lock of the device",KidsMode.on)
+        show.onActivity{KidsMode.stop(it)};settle(2000)
+        work{OfflineTrips.plan(app,OfflineTrips.state.value.trip!!.copy(departure=1_000))};settle(3000);shot("travel-home")
+    }
 }
