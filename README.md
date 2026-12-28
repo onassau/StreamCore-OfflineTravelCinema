@@ -58,6 +58,10 @@ Say when you leave and how long you are on the road. StreamCore tells whether th
 
 This part is in StreamCore, from build 123. [How it works](https://github.com/onassau/StreamCore/blob/develop/docs/offline.md#a-trip)
 
+### Chosen on your phone, ready on the tablet
+
+Pick a film, the next episodes or your whole trip on your phone, and choose the tablet. The tablet fetches the titles itself and reports back when they are ready. Needs StreamCore from build 124 and [Synced Devices Mesh](https://github.com/onassau/StreamCore-SyncedDevicesMesh) on both devices; this add-on only on the tablet. [How it works](https://github.com/onassau/StreamCore/blob/develop/docs/offline.md#on-another-device)
+
 ### Save locally
 
 Do you want a film as an ordinary file? Switch on **Save locally** in StreamCore, under Settings → Add-ons → Watch without internet. Then it stands at every title that is ready. Your device asks for your screen lock first.
@@ -95,7 +99,7 @@ Only store what you are allowed to keep.
 
 A test build is a debug build, not a release. Open the newest successful run and download the APK under **Artifacts**; this needs a GitHub login. Every test build has its own temporary signature, so Android will not install it over another one. Removing the app also deletes the films in it.
 
-Needs StreamCore build 122 or later, and build 123 for trips and the kids screen. [Compatibility per build](https://github.com/onassau/StreamCore/blob/develop/docs/compatibility.md)
+Needs StreamCore build 122 or later, build 123 for trips and the kids screen, and build 124 for titles on another device. [Compatibility per build](https://github.com/onassau/StreamCore/blob/develop/docs/compatibility.md)
 
 **What is tested:** both apps together on an Android 14 emulator, with a test server. What still has to be confirmed on a real phone is in the [test overview](docs/testing.md).
 
@@ -103,9 +107,9 @@ Needs StreamCore build 122 or later, and build 123 for trips and the kids screen
 
 ## Where it is going — roadmap
 
-![Now: one device and trips. Next: preparing another device. Later: a film night on the TV.](docs/diagrams/tour/roadmap.svg)
+![Now: your phone, your tablet and trips. Next: a film night on the TV. Later: titles that get ready by themselves.](docs/diagrams/tour/roadmap.svg)
 
-Next: preparing the tablet from your own phone, through [Synced Devices Mesh](https://github.com/onassau/StreamCore-SyncedDevicesMesh). Later a film night: a film that is ready at home and plays on the TV without a hitch. These are plans, not claims about what exists.
+Next: a film night. A film that is ready at home and plays on the TV without a hitch. Later: titles that get ready by themselves. These are plans, not claims about what exists.
 
 ## For developers
 

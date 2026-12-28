@@ -107,4 +107,34 @@ class OfflineRenderTest:RenderBase(){
         show.onActivity{KidsMode.stop(it)};settle(2000)
         work{OfflineTrips.plan(app,OfflineTrips.state.value.trip!!.copy(departure=1_000))};settle(3000);shot("travel-home")
     }
+    /** Asking a tablet for a film and a season, its answers, and a wish that arrives here. */
+    @Test fun away()=film{
+        link();sizes();val kelly=SyncDevice("0123456789abcdef",PeerSyncState.IDLE,0,"Tablet Kelly");val sam=SyncDevice("fedcba9876543210",PeerSyncState.IDLE,0,"Tablet Sam")
+        val posted=java.util.concurrent.CopyOnWriteArrayList<KnowledgeRequestRow>();val dao=MetadataCacheDb.get(app).knowledge()
+        OfflineAway.devices={listOf(kelly,sam)};OfflineAway.post={_,row->posted+=row;dao.requestState(row.ref,"SUBMITTED",1);SyncStart.PLANNED}
+        fun state(d:SyncDevice,ref:String,s:PeerSyncState)=work{KnowledgeSync.progress(dao,ref,listOf(d.copy(state=s,updatedAt=System.currentTimeMillis())))}
+        fun answer(w:AwayWish,items:Map<String,AwayState>)=work{assertEquals(1,OfflineAway.receive(app,AwayWire.REPORT,AwayReport(w.id,w.ask.revision,items).encode(),w.kind,emptyList()).applied)}
+        settle(6000);tap("Films");settle(5000);open("Asfaltkoning");shot("away-film");tree("away-film")
+        ui.onNodeWithTag("offline-away").performClick();settle(3000);shot("away-sheet");tree("away-sheet")
+        ui.onAllNodesWithTag("away-send").onFirst().performClick();settle(3000)
+        val film=OfflineAway.state.value.wishes.single();assertEquals(kelly.id,posted.single().targets);state(kelly,film.id,PeerSyncState.WAITING);settle(2000);shot("away-asked")
+        state(kelly,film.id,PeerSyncState.APPLIED);answer(film,mapOf("" to AwayState.READY));settle(2000);shot("away-ready");back();settle(2000);shot("away-film-ready");back();settle(2000)
+        tap("Series");settle(5000);open("Silent Orbit");settle(2000);tap("Afspelen",0);settle(5000);shot("away-season")
+        ui.onNodeWithTag("offline-away-season").performClick();settle(3000);shot("away-season-sheet");tree("away-season-sheet")
+        ui.onAllNodesWithTag("away-send").onFirst().performClick();settle(2000);ui.onNodeWithTag("away-choice-1").performClick();settle(1000);ui.onAllNodesWithTag("away-send").onLast().performClick();settle(2000)
+        val shows=OfflineAway.state.value.wishes.filter{it.kind=="SERIES"};assertEquals(2,shows.size);assertEquals("The next three",3,shows[0].ask.episodes.size)
+        state(kelly,shows[0].id,PeerSyncState.APPLIED);answer(shows[0],shows[0].ask.episodes.map(AwayWire::code).mapIndexed{i,c->c to if(i==0)AwayState.READY else AwayState.QUEUED}.toMap());state(sam,shows[1].id,PeerSyncState.NO_KNOWLEDGE);settle(2000);shot("away-season-asked")
+        repeat(3){back();settle(1000)};tap("Bibliotheek");settle(4000);tap("Offline");settle(4000);shot("away-library");tree("away-library")
+        ui.onAllNodesWithTag("offline-away-device").onFirst().performClick();settle(3000);shot("away-list");tree("away-list")
+        ui.onAllNodesWithTag("away-stop").onFirst().performClick();settle(2000);assertEquals(2,OfflineAway.state.value.shown.size);back();settle(2000)
+        // The other side: the wish becomes titles on the shelf here, and the answer follows by itself.
+        val row=work{val e=CatalogEngine(app);e.dao.activeIds(DemoProvider.SOURCE,"SERIES").map{e.dao.playableRow(DemoProvider.SOURCE,"SERIES",it)!!}.first{"Silent Orbit" in it.title}}
+        val ask=AwayAsk("00000000-0000-4000-8000-00000000000a",1,setOf(EpisodeKey(1,1),EpisodeKey(1,99)),OfflineTrip("Reis",System.currentTimeMillis()+86_400_000,240))
+        assertEquals(1,work{OfflineAway.receive(app,AwayWire.WISH,ask.encode(),"SERIES",listOf(row))}.applied);settle(12000)
+        assertEquals(1,items.size);assertEquals("Reis",OfflineTrips.state.value.trip?.name);assertEquals(1,OfflineTrips.state.value.trip?.titles?.size)
+        items.replaceAll{_,i->i.copy(state=OfflineState.READY,have=100,total=100)};revision++;settle(8000)
+        val task=OfflineAway.state.value.tasks.single();assertEquals(mapOf("1x1" to AwayState.READY,"1x99" to AwayState.MISSING),task.states);assertTrue(task.closed)
+        assertEquals(AwayWire.reportRef(task.id),posted.last().ref);shot("away-received")
+        OfflineAway.setAllowed(app,false);assertEquals("Switched off here",1,work{OfflineAway.receive(app,AwayWire.WISH,ask.copy(revision=2).encode(),"SERIES",listOf(row))}.rejected)
+    }
 }

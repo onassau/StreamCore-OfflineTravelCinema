@@ -167,8 +167,8 @@ def flow(name):
 
 
 def roadmap(name):
-    p = Picture("Where it is going", "Now: one device and trips. Next: preparing another device. Later: a film night on the TV.", 270)
-    for i, (head, rows) in enumerate((("Now · v0.1.0", ("Films, seasons", "Plan a trip", "Kids screen", "Save locally")), ("Next", ("Prepare a tablet", "from your phone,", "episodes too")), ("Later", ("Film night on TV", "Next 3 episodes", "Watch together", "")))):
+    p = Picture("Where it is going", "Now: your phone, your tablet and trips. Next: a film night on the TV. Later: titles that get ready by themselves.", 270)
+    for i, (head, rows) in enumerate((("Now · v0.1.0", ("Films, seasons", "Trip, kids screen", "Also on a tablet", "Save locally")), ("Next", ("Film night on TV:", "stored at home,", "no interruptions")), ("Later", ("Next 3 episodes", "Language check", "Watch together", "")))):
         x = 18 + i * 234
         p.text(x + 108, 46, head, 25, (MINT, TEXT, SOFT)[i]).rect(x, 66, 216, 184, 14, CARD if i == 0 else PANEL, (MINT, EDGE, EDGE)[i], 2, i == 2).lines(x + 108, 104, rows, 19, TEXT if i < 2 else SOFT, step=32)
         if i < 2: p.path(f"M{x + 220:g} 147l9 11l-9 11", MINT, 4)
