@@ -16,6 +16,8 @@ const panels={
   en:['Tap once.<br>Watch<br>anywhere.','One button with the real size. It shows how far it is, and when it is ready.']},
  library:{glow:['#4b2fb0','#0f7f94'],phones:['offline-episodes','offline-library','offline-sheet-series'],
   en:['Everything<br>that is ready,<br>together.','Films and series on your device, with what you saw and what comes next.']},
+ trip:{glow:['#0f7f94','#0d7a55'],phones:['travel-plan','travel-check-ready','travel-kids'],
+  en:['Packed.<br>Checked.<br>On your way.','Plan the trip, see that every title really plays, and hand over a simple screen.']},
  sealed:{glow:['#0d7a55','#23305e'],phones:['own-shelf','offline-settings'],
   en:['Sealed.<br>And without<br>internet access.','Every film has its own key. The add-on cannot go online and never sees a password.']},
 }

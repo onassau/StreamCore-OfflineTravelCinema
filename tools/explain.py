@@ -151,6 +151,14 @@ def keep(name):
     p.steps([("Ready", film, ["a film that is", "on the device"]), ("Screen lock", lock, ["your device", "asks first"]), ("Your file", file, ["in the place", "you choose"])]).save(name)
 
 
+def trip(name):
+    p = Picture("Ready for the trip", "Choose when you leave, let every title play a piece from the device, and give your child a screen with only its own films.", 306)
+    def plan(q, x, y): q.rect(x - 42, y + 8, 84, 88, 12, CARD, MINT, 4).path(f"M{x - 42:g} {y + 34:g}h84M{x - 22:g} {y:g}v16M{x + 22:g} {y:g}v16", MINT, 4).add(f'<circle cx="{x + 14:g}" cy="{y + 66:g}" r="11" fill="{GOLD}"/>')
+    def test(q, x, y): q.phone(x - 38, y - 2, 76, 116).path(f"M{x - 12:g} {y + 36:g}l26 16l-26 16z", MINT, 3, MINT).check(x + 48, y + 96)
+    def child(q, x, y): q.phone(x - 38, y - 2, 76, 116).poster(x - 26, y + 14, 52, 58, "blue").rect(x - 26, y + 80, 52, 18, 9, TEXT, "none", 0)
+    p.steps([("Plan", plan, ["when you leave,", "how long it takes"]), ("Check", test, ["a piece of every", "title plays"]), ("Kids screen", child, ["only what", "you choose"])]).save(name)
+
+
 def flow(name):
     p = Picture("Who does what", "StreamCore opens the stream of your provider and passes on the content. Offline Travel Cinema stores it sealed and gives it back to the player in StreamCore.", 300)
     p.box(18, 70, 160, 120, "Provider", ["your own", "source"], False).box(256, 40, 208, 180, "StreamCore", ["account and address,", "every button,", "the player"]).box(542, 40, 160, 180, "Offline", ["queue, rules,", "sealed films,", "no internet"])
@@ -159,14 +167,14 @@ def flow(name):
 
 
 def roadmap(name):
-    p = Picture("Where it is going", "Now: one device. Next: trips and preparing another device. Later: a film night on the TV.", 270)
-    for i, (head, rows) in enumerate((("Now · v0.1.0", ("Films, episodes", "Whole seasons", "Screen off", "Save locally")), ("Next", ("Plan a trip", "Simple for kids", "Prepare another", "device")), ("Later", ("Film night on TV", "Next 3 episodes", "Watch together", "")))):
+    p = Picture("Where it is going", "Now: one device and trips. Next: preparing another device. Later: a film night on the TV.", 270)
+    for i, (head, rows) in enumerate((("Now · v0.1.0", ("Films, seasons", "Plan a trip", "Kids screen", "Save locally")), ("Next", ("Prepare a tablet", "from your phone,", "episodes too")), ("Later", ("Film night on TV", "Next 3 episodes", "Watch together", "")))):
         x = 18 + i * 234
         p.text(x + 108, 46, head, 25, (MINT, TEXT, SOFT)[i]).rect(x, 66, 216, 184, 14, CARD if i == 0 else PANEL, (MINT, EDGE, EDGE)[i], 2, i == 2).lines(x + 108, 104, rows, 19, TEXT if i < 2 else SOFT, step=32)
         if i < 2: p.path(f"M{x + 220:g} 147l9 11l-9 11", MINT, 4)
     p.save(name)
 
 
-ready("ready"); queue("queue"); sealed("sealed"); keep("keep"); flow("flow"); roadmap("roadmap")
+ready("ready"); queue("queue"); sealed("sealed"); keep("keep"); trip("trip"); flow("flow"); roadmap("roadmap")
 start("start", "Three steps to watching without internet", "Install Offline Travel Cinema next to StreamCore, allow it once, and make a film available offline.", ("Install", "Next to", "StreamCore"), ("Allow", "Once, in", "one step"), ("Get ready", "Tap the button", "at a film"))
 versions("versions", "How a version reaches you", "Every change is tested, then signed after the owner approves, and then offered as a download that updates the installed app.", ("Tested", "Test build", "from develop"), ("Signed", "After approval", "by the owner"), ("Yours", "Updates your", "installed app"))
