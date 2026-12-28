@@ -15,16 +15,16 @@ Android 10 or later. Free and open source. No ads, no tracking, no account. In D
 
 | | |
 | --- | --- |
-| **One button** | At every film and episode, with the real size beforehand |
+| **Two taps** | In the three dots of every film and episode, with the real size beforehand |
 | **It arranges itself** | Continues with the screen off, waits for Wi-Fi, goes on after an interruption |
 | **Plays like always** | StreamCore picks the film on your device by itself and remembers where you were |
 | **Sealed** | Stored encrypted, by an app that has no internet access |
 
-<img src="docs/images/showcase/ready.webp" alt="Tap once, watch anywhere. A film with the offline button, on its way and ready." width="100%">
+<img src="docs/images/showcase/ready.webp" alt="Two taps, watch anywhere. The three dots of a film, a film on its way and one that is ready." width="100%">
 
-### Tap once, watch anywhere
+### Two taps, watch anywhere
 
-Open a film or episode and tap **Make available offline**. The same button shows how far it is and when it is ready. A whole season goes in one tap. After that you just press play, with or without internet.
+Open the three dots of a film or episode and tap **Make available offline**. One quiet line shows how far it is and when it is ready. The three dots of a season take all of it. After that you just press play, with or without internet.
 
 ![At home the film goes to your device; on the road it needs no internet.](docs/diagrams/tour/ready.svg)
 
@@ -58,6 +58,16 @@ Say when you leave and how long you are on the road. StreamCore tells whether th
 
 This part is in StreamCore, from build 123. [How it works](https://github.com/onassau/StreamCore/blob/develop/docs/offline.md#a-trip)
 
+<img src="docs/images/showcase/tv.webp" alt="Film night, without a hitch. A film that is ready with the button Play on the TV, and the remote." width="100%">
+
+### Film night on the TV
+
+Make the film ready during the day. In the evening, tap **Play on the TV**: your phone or tablet gives it to the TV over your own Wi-Fi. Your provider and your internet have nothing to do with it any more, so they cannot interrupt it. Your phone is the remote.
+
+![The film comes in during the day, the TV plays it in the evening, your phone is the remote.](docs/diagrams/tour/night.svg)
+
+This part is in StreamCore, from build 125, and has not been tested on a physical TV yet. [How it works](https://github.com/onassau/StreamCore/blob/develop/docs/offline.md#on-the-tv)
+
 ### Chosen on your phone, ready on the tablet
 
 Pick a film, the next episodes or your whole trip on your phone, and choose the tablet. The tablet fetches the titles itself and reports back when they are ready. Needs StreamCore from build 124 and [Synced Devices Mesh](https://github.com/onassau/StreamCore-SyncedDevicesMesh) on both devices; this add-on only on the tablet. [How it works](https://github.com/onassau/StreamCore/blob/develop/docs/offline.md#on-another-device)
@@ -78,7 +88,7 @@ Only store what you are allowed to keep.
 
 ## Get started
 
-![Install next to StreamCore, allow once, tap the button at a film.](docs/diagrams/tour/start.svg)
+![Install next to StreamCore, allow once, open the three dots at a film.](docs/diagrams/tour/start.svg)
 
 1. Install a [test build of StreamCore](https://github.com/onassau/StreamCore/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess) from build 122 and a test build of this app.
 2. Open StreamCore. It finds the add-on; tap **Trust and link** and allow access.
@@ -107,9 +117,9 @@ Needs StreamCore build 122 or later, build 123 for trips and the kids screen, an
 
 ## Where it is going — roadmap
 
-![Now: your phone, your tablet and trips. Next: a film night on the TV. Later: titles that get ready by themselves.](docs/diagrams/tour/roadmap.svg)
+![Now: your phone, your tablet, trips and the TV. Next: titles that get ready by themselves. Later: storage on Android TV and watching together.](docs/diagrams/tour/roadmap.svg)
 
-Next: a film night. A film that is ready at home and plays on the TV without a hitch. Later: titles that get ready by themselves. These are plans, not claims about what exists.
+Next: titles that get ready by themselves, such as the next three episodes of a series. Later: storage on an Android TV, and watching together on two tablets. These are plans, not claims about what exists.
 
 ## For developers
 
