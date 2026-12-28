@@ -173,6 +173,12 @@ class OfflineRenderTest:RenderBase(){
         val shows=OfflineAway.state.value.wishes.filter{it.kind=="SERIES"};assertEquals(2,shows.size);assertEquals("The next three",3,shows[0].ask.episodes.size)
         state(kelly,shows[0].id,PeerSyncState.APPLIED);answer(shows[0],shows[0].ask.episodes.map(AwayWire::code).mapIndexed{i,c->c to if(i==0)AwayState.READY else AwayState.QUEUED}.toMap());state(sam,shows[1].id,PeerSyncState.NO_KNOWLEDGE);settle(2000);shot("away-season-asked")
         repeat(3){back();settle(1000)};tap("Bibliotheek");settle(4000);tap("Offline");settle(4000);shot("away-library");tree("away-library")
+        // Back home: what was watched on the tablet goes on here.
+        val told=OfflineAway.state.value.shown.first{it.kind=="SERIES" && it.current!=null}
+        assertEquals(1,work{OfflineAway.receive(app,AwayWire.REPORT,told.current!!.copy(places=mapOf("1x1" to AwayPlace(1_400_000,1_440_000,System.currentTimeMillis(),true),"1x2" to AwayPlace(600_000,1_440_000,System.currentTimeMillis()+1,false))).encode(),"SERIES",emptyList())}.applied)
+        settle(3000);shot("away-places");tree("away-places");ui.onNodeWithTag("away-take").performClick();settle(5000);shot("away-taken")
+        ui.onAllNodesWithTag("away-places").assertCountEquals(0)
+        show.onActivity{a->androidx.lifecycle.ViewModelProvider(a)[MainModel::class.java].watchProgress.values.filter{it.seriesId==told.media}.let{l->assertEquals(2,l.size);assertEquals(1,l.count{it.seen});assertTrue(l.any{it.resume()==600_000L})}}
         ui.onAllNodesWithTag("offline-away-device").onFirst().performClick();settle(3000);shot("away-list");tree("away-list")
         ui.onAllNodesWithTag("away-stop").onFirst().performClick();settle(2000);assertEquals(2,OfflineAway.state.value.shown.size);back();settle(2000)
         // The other side: the wish becomes titles on the shelf here, and the answer follows by itself.
@@ -183,6 +189,10 @@ class OfflineRenderTest:RenderBase(){
         items.replaceAll{_,i->i.copy(state=OfflineState.READY,have=100,total=100)};revision++;settle(8000)
         val task=OfflineAway.state.value.tasks.single();assertEquals(mapOf("1x1" to AwayState.READY,"1x99" to AwayState.MISSING),task.states);assertTrue(task.closed)
         assertEquals(AwayWire.reportRef(task.id),posted.last().ref);shot("away-received")
+        // Watching here is told to the device that asked, also after everything was ready.
+        val part=work{val e=CatalogEngine(app);val parent=e.crypto.media(row);sourceEpisodes(e.dao,e.crypto,Provider(),DemoProvider.source(),parent).first{offlineId(it) in task.stored.values}}
+        val before=posted.size;work{CatalogEngine(app).run{db.watchProgress().put(watchCheckpoint(part,900_000,1_440_000,System.currentTimeMillis())!!.copy(seen=true).toRow(crypto))}};OfflineAway.looked=0;settle(8000)
+        assertEquals(before+1,posted.size);assertTrue(OfflineAway.state.value.tasks.single().places.getValue("1x1").seen)
         OfflineAway.setAllowed(app,false);assertEquals("Switched off here",1,work{OfflineAway.receive(app,AwayWire.WISH,ask.copy(revision=2).encode(),"SERIES",listOf(row))}.rejected)
     }
 }
