@@ -55,9 +55,10 @@ class OfflineRenderTest:RenderBase(){
     @Test fun screens()=film{
         link();sizes();settle(6000)
         tap("Films");settle(5000);open("Asfaltkoning");shot("offline-film");tree("offline-film")
-        assertEquals("One button",1,ui.onAllNodesWithTag("offline-button").fetchSemanticsNodes().size)
+        assertEquals("Watching is what the page is about",0,ui.onAllNodesWithTag("offline-status").fetchSemanticsNodes().size)
+        tap("Afspeelopties",0);settle(3000);shot("offline-film-menu");tree("offline-film-menu");ui.onNodeWithTag("offline-add").assertIsEnabled();back()
         put(find("MOVIE","Asfaltkoning"),null,OfflineState.LOADING,.42,2_400_000_000);settle(5000);shot("offline-film-loading")
-        put(find("MOVIE","Asfaltkoning"),null,OfflineState.READY,1.0,2_400_000_000);settle(5000);shot("offline-film-ready");back()
+        put(find("MOVIE","Asfaltkoning"),null,OfflineState.READY,1.0,2_400_000_000);settle(5000);shot("offline-film-ready");tap("Afspeelopties",0);settle(3000);shot("offline-film-ready-menu");back();back()
         put(find("MOVIE","The Lattice 2"),null,OfflineState.WAITING,.3,3_100_000_000,OfflineReason.WATCHING)
         put(find("MOVIE","House of the First Flame"),null,OfflineState.FAILED,.1,1_900_000_000,OfflineReason.GONE)
         settle(4000)
@@ -67,6 +68,7 @@ class OfflineRenderTest:RenderBase(){
         show.onActivity{a->androidx.lifecycle.ViewModelProvider(a)[MainModel::class.java].let{series=it.selectedSeries;episodes=it.episodes}}
         for((i,e) in episodes.filter{it.season==1}.sortedBy{it.episode}.distinctBy{it.episode}.take(3).withIndex())put(e,series,if(i<2)OfflineState.READY else OfflineState.LOADING,if(i<2)1.0 else .6,900_000_000)
         settle(5000);shot("offline-episodes");tree("offline-episodes")
+        ui.onNodeWithTag("offline-season").performClick();settle(2000);shot("offline-season-menu");back()
         repeat(2){back()}
         tap("Bibliotheek");settle(4000);shot("offline-library-entry");tap("Offline");settle(5000);shot("offline-library");tree("offline-library")
         ui.onAllNodesWithTag("offline-tile")[0].performClick();settle(3000);shot("offline-sheet");back()
@@ -107,6 +109,17 @@ class OfflineRenderTest:RenderBase(){
         show.onActivity{KidsMode.stop(it)};settle(2000)
         work{OfflineTrips.plan(app,OfflineTrips.state.value.trip!!.copy(departure=1_000))};settle(3000);shot("travel-home")
     }
+    /** A film night: from the shelf to the list of screens and the remote. The TV itself is not here; what it would report is filled in. */
+    @Test fun tv()=film{
+        link();settle(6000);val m=find("MOVIE","Asfaltkoning");put(m,null,OfflineState.READY,1.0,2_400_000_000);settle(4000)
+        tap("Bibliotheek");settle(4000);tap("Offline");settle(4000);ui.onAllNodesWithTag("offline-tile")[0].performClick();settle(3000);shot("tv-sheet")
+        ui.onNodeWithTag("offline-tv").performClick();settle(5000);shot("tv-pick");tree("tv-pick");ui.onAllNodesWithTag("kept-note").assertCountEquals(1);back()
+        @Suppress("UNCHECKED_CAST") val state=StreamTo::class.java.getDeclaredField("state").apply{isAccessible=true}.get(StreamTo) as kotlinx.coroutines.flow.MutableStateFlow<StreamToSession?>
+        val item=StreamToItem(m,m.displayTitle(),listOf(m.url),0,ProfileContext.LOCAL,kept=KeptTitle("mkv"){null})
+        state.value=StreamToSession(StreamToDevice("tv",if(AppLanguage.code=="nl")"TV woonkamer" else "Living room TV","192.168.1.20",dlna="/d.xml"),item,StreamToStage.ACTIVE,receiverState(ReceiverPhase.PLAYING,47*60_000L,112*60_000L),true,18,route=StreamToRoute.DLNA_RELAY)
+        settle(2000);show.onActivity{a->androidx.lifecycle.ViewModelProvider(a)[MainModel::class.java].tvRemoteOpen=true};settle(3000);shot("tv-remote");tree("tv-remote")
+        ui.onAllNodesWithTag("kept-note").assertCountEquals(1);back();settle(2000);shot("tv-bar");state.value=null
+    }
     /** Asking a tablet for a film and a season, its answers, and a wish that arrives here. */
     @Test fun away()=film{
         link();sizes();val kelly=SyncDevice("0123456789abcdef",PeerSyncState.IDLE,0,"Tablet Kelly");val sam=SyncDevice("fedcba9876543210",PeerSyncState.IDLE,0,"Tablet Sam")
@@ -115,12 +128,13 @@ class OfflineRenderTest:RenderBase(){
         fun state(d:SyncDevice,ref:String,s:PeerSyncState)=work{KnowledgeSync.progress(dao,ref,listOf(d.copy(state=s,updatedAt=System.currentTimeMillis())))}
         fun answer(w:AwayWish,items:Map<String,AwayState>)=work{assertEquals(1,OfflineAway.receive(app,AwayWire.REPORT,AwayReport(w.id,w.ask.revision,items).encode(),w.kind,emptyList()).applied)}
         settle(6000);tap("Films");settle(5000);open("Asfaltkoning");shot("away-film");tree("away-film")
-        ui.onNodeWithTag("offline-away").performClick();settle(3000);shot("away-sheet");tree("away-sheet")
+        assertEquals("Nothing asked, nothing shown",0,ui.onAllNodesWithTag("offline-away").fetchSemanticsNodes().size)
+        tap("Afspeelopties",0);settle(2000);shot("away-menu");ui.onNodeWithTag("offline-away-add").performClick();settle(3000);shot("away-sheet");tree("away-sheet")
         ui.onAllNodesWithTag("away-send").onFirst().performClick();settle(3000)
         val film=OfflineAway.state.value.wishes.single();assertEquals(kelly.id,posted.single().targets);state(kelly,film.id,PeerSyncState.WAITING);settle(2000);shot("away-asked")
         state(kelly,film.id,PeerSyncState.APPLIED);answer(film,mapOf("" to AwayState.READY));settle(2000);shot("away-ready");back();settle(2000);shot("away-film-ready");back();settle(2000)
         tap("Series");settle(5000);open("Silent Orbit");settle(2000);tap("Afspelen",0);settle(5000);shot("away-season")
-        ui.onNodeWithTag("offline-away-season").performClick();settle(3000);shot("away-season-sheet");tree("away-season-sheet")
+        ui.onNodeWithTag("offline-season").performClick();settle(2000);ui.onNodeWithTag("offline-away-season").performClick();settle(3000);shot("away-season-sheet");tree("away-season-sheet")
         ui.onAllNodesWithTag("away-send").onFirst().performClick();settle(2000);ui.onNodeWithTag("away-choice-1").performClick();settle(1000);ui.onAllNodesWithTag("away-send").onLast().performClick();settle(2000)
         val shows=OfflineAway.state.value.wishes.filter{it.kind=="SERIES"};assertEquals(2,shows.size);assertEquals("The next three",3,shows[0].ask.episodes.size)
         state(kelly,shows[0].id,PeerSyncState.APPLIED);answer(shows[0],shows[0].ask.episodes.map(AwayWire::code).mapIndexed{i,c->c to if(i==0)AwayState.READY else AwayState.QUEUED}.toMap());state(sam,shows[1].id,PeerSyncState.NO_KNOWLEDGE);settle(2000);shot("away-season-asked")
