@@ -174,15 +174,25 @@ def flow(name):
     p.text(360, 264, "The address and the password never leave StreamCore.", 20, SOFT, False).save(name)
 
 
+def fill(name):
+    def pick(q, x, y):
+        for i in range(3): q.rect(x - 62, y + 2 + i * 34, 124, 26, 8, CARD, MINT if i < 2 else EDGE, 3)
+        q.check(x + 44, y + 15 , .7).check(x + 44, y + 49, .7)
+    def sound(q, x, y): q.path(f"M{x - 34:g} {y + 38:g}h16l22 -20v64l-22 -20h-16z", GOLD, 5, CARD).path(f"M{x + 18:g} {y + 34:g}a22 22 0 0 1 0 32M{x + 32:g} {y + 22:g}a40 40 0 0 1 0 56", GOLD, 5)
+    def ahead(q, x, y):
+        for i in range(3): q.rect(x - 66 + i * 46, y + 24, 38, 52, 8, CARD, MINT, 3).text(x - 47 + i * 46, y + 58, str(i + 2), 22)
+    Picture("The trip packs itself", "StreamCore suggests titles for the whole journey, notices a film without your language, and keeps a series three episodes ahead.", 306).steps([("A suggestion", pick, ["you decide what", "comes along"]), ("Your language", sound, ["checked before", "it is fetched"]), ("Three ahead", ahead, ["watched one? The", "next comes in"])]).save(name)
+
+
 def roadmap(name):
-    p = Picture("Where it is going", "Now: your phone, your tablet, trips and the TV. Next: titles that get ready by themselves. Later: storage on Android TV and watching together.", 270)
-    for i, (head, rows) in enumerate((("Now · v0.1.0", ("Films, seasons", "Trip, kids screen", "Also on a tablet", "Film night on TV")), ("Next", ("Next 3 episodes", "Fill my trip", "Language check")), ("Later", ("Storage on", "Android TV", "Watch together", "")))):
+    p = Picture("Where it is going", "Now: your phone, your tablet, trips that fill themselves and the TV. Next: storage on Android TV. Later: watching together.", 270)
+    for i, (head, rows) in enumerate((("Now · v0.1.0", ("Trip, kids screen", "Trip fills itself", "Also on a tablet", "Film night on TV")), ("Next", ("Storage on", "Android TV", "Back home:", "where you were")), ("Later", ("Watch together", "on two tablets")))):
         x = 18 + i * 234
         p.text(x + 108, 46, head, 25, (MINT, TEXT, SOFT)[i]).rect(x, 66, 216, 184, 14, CARD if i == 0 else PANEL, (MINT, EDGE, EDGE)[i], 2, i == 2).lines(x + 108, 104, rows, 19, TEXT if i < 2 else SOFT, step=32)
         if i < 2: p.path(f"M{x + 220:g} 147l9 11l-9 11", MINT, 4)
     p.save(name)
 
 
-ready("ready"); queue("queue"); sealed("sealed"); keep("keep"); trip("trip"); night("night"); flow("flow"); roadmap("roadmap")
+ready("ready"); queue("queue"); sealed("sealed"); keep("keep"); trip("trip"); fill("fill"); night("night"); flow("flow"); roadmap("roadmap")
 start("start", "Three steps to watching without internet", "Install Offline Travel Cinema next to StreamCore, allow it once, and make a film available offline.", ("Install", "Next to", "StreamCore"), ("Allow", "Once, in", "one step"), ("Get ready", "Three dots,", "at a film"))
 versions("versions", "How a version reaches you", "Every change is tested, then signed after the owner approves, and then offered as a download that updates the installed app.", ("Tested", "Test build", "from develop"), ("Signed", "After approval", "by the owner"), ("Yours", "Updates your", "installed app"))

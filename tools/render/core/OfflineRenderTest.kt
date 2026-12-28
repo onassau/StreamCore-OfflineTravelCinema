@@ -24,7 +24,7 @@ class OfflineRenderTest:RenderBase(){
                     putLong(OfflineWire.REVISION,revision);putLong(OfflineWire.FREE,41_300_000_000);putLong(OfflineWire.USED,items.values.sumOf{it.have});putBoolean(OfflineWire.WIFI_ONLY,true)
                     if(request.getLong(OfflineWire.KNOWN)!=revision)putParcelableArrayList(OfflineWire.ITEMS,ArrayList(items.values.sortedBy{it.added}.map{it.bundle()}))
                 }
-                OfflineWire.ADD->items[id]=OfflineItem(id,OfflineCard.decode(request.getString(OfflineWire.CARD)!!),OfflineState.QUEUED,added=revision)
+                OfflineWire.ADD->{items[id]=OfflineItem(id,OfflineCard.decode(request.getString(OfflineWire.CARD)!!),OfflineState.QUEUED,added=revision);request.getByteArray(OfflineWire.POSTER)?.let{posters[id]=it}}
                 OfflineWire.REMOVE->items.remove(id)
                 OfflineWire.POSTER_OF->return OfflineWire.answer().apply{putByteArray(OfflineWire.POSTER,posters[id])}
             }
@@ -119,6 +119,40 @@ class OfflineRenderTest:RenderBase(){
         state.value=StreamToSession(StreamToDevice("tv",if(AppLanguage.code=="nl")"TV woonkamer" else "Living room TV","192.168.1.20",dlna="/d.xml"),item,StreamToStage.ACTIVE,receiverState(ReceiverPhase.PLAYING,47*60_000L,112*60_000L),true,18,route=StreamToRoute.DLNA_RELAY)
         settle(2000);show.onActivity{a->androidx.lifecycle.ViewModelProvider(a)[MainModel::class.java].tvRemoteOpen=true};settle(3000);shot("tv-remote");tree("tv-remote")
         ui.onAllNodesWithTag("kept-note").assertCountEquals(1);back();settle(2000);shot("tv-bar");state.value=null
+    }
+    /** A trip that fills itself, a version with the wished sound, and a series that stays three episodes ahead. */
+    @Test fun extras()=film{
+        link();sizes();demoVideo();settle(6000)
+        fun vm(use:(MainModel)->Unit)=show.onActivity{a->use(androidx.lifecycle.ViewModelProvider(a)[MainModel::class.java])}
+        val series=find("SERIES","Silent Orbit");val film=find("MOVIE","Asfaltkoning");val other=find("MOVIE","The Lattice 2");val third=find("MOVIE","House of the First Flame")
+        put(third,null,OfflineState.READY,1.0,1_900_000_000)
+        work{Store(app).run{saveStreamTracks(film,StreamTrackSnapshot(System.currentTimeMillis(),listOf("nl","en"),emptyList()));saveStreamTracks(other,StreamTrackSnapshot(System.currentTimeMillis(),listOf("en"),emptyList()))}}
+        vm{it.watchlist(film);it.favorite(other)};settle(2000)
+        tap("Series");settle(6000);open("Silent Orbit");settle(2000);tap("Afspelen",0);settle(4000)
+        ui.onNodeWithTag("offline-season").performClick();settle(2000);shot("extras-season-menu");ui.onNodeWithTag("offline-ahead").performClick();settle(2000)
+        ui.onNodeWithTag("ahead-clear").performClick();settle(1000);shot("extras-ahead");tree("extras-ahead");ui.onNodeWithTag("ahead-on").performClick();settle(8000)
+        fun episodes()=items.values.filter{it.card.series.isNotBlank()}.map{it.card.season to it.card.episode}.sortedWith(compareBy({it.first},{it.second}))
+        val first=episodes();assertEquals("The next three",3,first.size)
+        items.replaceAll{_,i->i.copy(state=OfflineState.READY,have=900_000_000,total=900_000_000)};revision++;settle(4000)
+        val one=items.values.first{it.card.series.isNotBlank() && (it.card.season to it.card.episode)==first[0]};vm{it.editWatch(it.episodes.first{e->offlineId(e)==one.id},WatchEdit.SEEN)};settle(10000)
+        assertEquals("What was watched goes and the next one comes",3,episodes().size);assertFalse(first[0] in episodes());shot("extras-after")
+        repeat(3){back();settle(1000)};tap("Bibliotheek");settle(4000);tap("Offline");settle(4000)
+        ui.onAllNodesWithTag("offline-tile")[1].performClick();settle(3000);shot("extras-sheet");tree("extras-sheet");ui.onNodeWithTag("offline-ahead-line").assertExists();back();settle(2000)
+        ui.onNodeWithTag("offline-plan").performClick();settle(3000)
+        work{OfflineTrips.plan(app,OfflineTrips.state.value.trip!!.copy(minutes=420,titles=emptySet(),language="nl"))};back();settle(2000);ui.onNodeWithTag("offline-trip").performClick();settle(3000);shot("extras-trip");tree("extras-trip")
+        ui.onNodeWithTag("trip-fill").performClick();settle(9000);shot("extras-fill");tree("extras-fill")
+        ui.onNodeWithTag("fill-go").performClick();settle(6000);shot("extras-filled");tree("extras-filled")
+        ui.onAllNodesWithText("0 min").assertCountEquals(0);assertFalse("Known to lack the sound, so not chosen",items.containsKey(offlineId(other)))
+        assertTrue("The film of the watchlist comes along",offlineId(film) in OfflineTrips.state.value.trip!!.titles);assertTrue(items.containsKey(offlineId(film)))
+        vm{it.makeOffline(listOf(other),null,null)};settle(4000);shot("extras-sound");tree("extras-sound")
+        assertFalse("Nothing without an answer",items.containsKey(offlineId(other)));ui.onNodeWithTag("sound-anyway").performClick();settle(4000);assertTrue(items.containsKey(offlineId(other)))
+    }
+    /** As if the video of the demo was fetched. */
+    private fun demoVideo(){
+        val store=DemoVideo::class.java.getDeclaredField("store").apply{isAccessible=true}.get(DemoVideo)!!
+        store.javaClass.declaredFields.filter{kotlinx.coroutines.flow.StateFlow::class.java.isAssignableFrom(it.type)}.forEach{f->
+            @Suppress("UNCHECKED_CAST") val flow=f.apply{isAccessible=true}.get(store) as kotlinx.coroutines.flow.MutableStateFlow<DemoVideoState>
+            flow.value=DemoVideoState.Ready}
     }
     /** Asking a tablet for a film and a season, its answers, and a wish that arrives here. */
     @Test fun away()=film{

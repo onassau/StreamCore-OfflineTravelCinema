@@ -18,6 +18,8 @@ const panels={
   en:['Everything<br>that is ready,<br>together.','Films and series on your device, with what you saw and what comes next.']},
  trip:{glow:['#0f7f94','#0d7a55'],phones:['travel-plan','travel-check-ready','travel-kids'],
   en:['Packed.<br>Checked.<br>On your way.','Plan the trip, see that every title really plays, and hand over a simple screen.']},
+ fill:{glow:['#4b2fb0','#0d7a55'],phones:['extras-fill','extras-sheet'],
+  en:['The trip<br>packs itself.','A suggestion for the whole journey, and always the next three episodes ready.']},
  tv:{glow:['#23305e','#0f7f94'],phones:['tv-sheet','tv-remote'],
   en:['Film night.<br>Without<br>a hitch.','Ready during the day, on the TV in the evening. From your own device, over your own Wi-Fi.']},
  sealed:{glow:['#0d7a55','#23305e'],phones:['own-shelf','offline-settings'],
