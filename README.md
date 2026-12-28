@@ -58,6 +58,16 @@ Say when you leave and how long you are on the road. StreamCore tells whether th
 
 This part is in StreamCore, from build 123. [How it works](https://github.com/onassau/StreamCore/blob/develop/docs/offline.md#a-trip)
 
+<img src="docs/images/showcase/fill.webp" alt="The trip packs itself. A suggestion for the trip, and a series that stays three episodes ahead." width="100%">
+
+### The trip packs itself
+
+Tap **Fill the trip for me** and StreamCore suggests titles for the whole journey: the next episodes, your watchlist and your favorites. Choose the language your children understand, and a film without that sound is noticed at home. For a series there is **Always three episodes ahead**: after every episode the next one comes in by itself, in a hotel too.
+
+![A suggestion for the trip, a check of your language, and the next three episodes ready.](docs/diagrams/tour/fill.svg)
+
+This part is in StreamCore, from build 126. [How it works](https://github.com/onassau/StreamCore/blob/develop/docs/offline.md#a-trip-that-fills-itself)
+
 <img src="docs/images/showcase/tv.webp" alt="Film night, without a hitch. A film that is ready with the button Play on the TV, and the remote." width="100%">
 
 ### Film night on the TV
@@ -109,7 +119,7 @@ Only store what you are allowed to keep.
 
 A test build is a debug build, not a release. Open the newest successful run and download the APK under **Artifacts**; this needs a GitHub login. Every test build has its own temporary signature, so Android will not install it over another one. Removing the app also deletes the films in it.
 
-Needs StreamCore build 122 or later, build 123 for trips and the kids screen, and build 124 for titles on another device. [Compatibility per build](https://github.com/onassau/StreamCore/blob/develop/docs/compatibility.md)
+Needs StreamCore build 122 or later, build 123 for trips and the kids screen, build 124 for titles on another device, and build 126 for trips that fill themselves. [Compatibility per build](https://github.com/onassau/StreamCore/blob/develop/docs/compatibility.md)
 
 **What is tested:** both apps together on an Android 14 emulator, with a test server. What still has to be confirmed on a real phone is in the [test overview](docs/testing.md).
 
@@ -117,9 +127,9 @@ Needs StreamCore build 122 or later, build 123 for trips and the kids screen, an
 
 ## Where it is going — roadmap
 
-![Now: your phone, your tablet, trips and the TV. Next: titles that get ready by themselves. Later: storage on Android TV and watching together.](docs/diagrams/tour/roadmap.svg)
+![Now: your phone, your tablet, trips that fill themselves and the TV. Next: storage on Android TV. Later: watching together.](docs/diagrams/tour/roadmap.svg)
 
-Next: titles that get ready by themselves, such as the next three episodes of a series. Later: storage on an Android TV, and watching together on two tablets. These are plans, not claims about what exists.
+Next: storage on an Android TV, and positions that go back to your other devices after a trip. Later: watching together on two tablets. These are plans, not claims about what exists.
 
 ## For developers
 
