@@ -1,0 +1,3 @@
+pluginManager.withPlugin('com.android.application') {
+    android.sourceSets.test.java.srcDirs += System.getProperty('render.offline') + '/tools/render/core'
+}
