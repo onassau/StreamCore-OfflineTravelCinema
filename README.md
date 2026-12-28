@@ -1,0 +1,114 @@
+<img src="docs/images/showcase/hero.webp" alt="Your films, also without internet. The Offline library, a film that is ready and the storage of the add-on." width="100%">
+
+# StreamCore Offline Travel Cinema
+
+**Your films. Ready before you leave.**
+
+[![Android CI (develop)](https://github.com/onassau/StreamCore-OfflineTravelCinema/actions/workflows/android.yml/badge.svg?branch=develop)](https://github.com/onassau/StreamCore-OfflineTravelCinema/actions/workflows/android.yml)
+[![Development version](docs/badges/development.svg)](https://github.com/onassau/StreamCore-OfflineTravelCinema/tree/develop)
+
+An optional add-on for [StreamCore](https://github.com/onassau/StreamCore), the IPTV Media Library for Android. It puts films and episodes of your own sources on your phone or tablet, so the children can watch on the plane, in the car and on the campsite.
+
+**There is no signed release yet.** This is a development version. [Architecture](docs/architecture.md) · [Versions](#versions)
+
+Android 10 or later. Free and open source. No ads, no tracking, no account. In Dutch and English.
+
+| | |
+| --- | --- |
+| **One button** | At every film and episode, with the real size beforehand |
+| **It arranges itself** | Continues with the screen off, waits for Wi-Fi, goes on after an interruption |
+| **Plays like always** | StreamCore picks the film on your device by itself and remembers where you were |
+| **Sealed** | Stored encrypted, by an app that has no internet access |
+
+<img src="docs/images/showcase/ready.webp" alt="Tap once, watch anywhere. A film with the offline button, on its way and ready." width="100%">
+
+### Tap once, watch anywhere
+
+Open a film or episode and tap **Make available offline**. The same button shows how far it is and when it is ready. A whole season goes in one tap. After that you just press play, with or without internet.
+
+![At home the film goes to your device; on the road it needs no internet.](docs/diagrams/tour/ready.svg)
+
+<img src="docs/images/showcase/library.webp" alt="Everything that is ready, in one place. The Offline library and a title in it." width="100%">
+
+### It arranges itself
+
+Put on a few titles in the evening and leave your phone alone. It waits for Wi-Fi, and for the charger if you want. Is somebody watching through the same account? Then that comes first and it waits. What was interrupted goes on where it stopped, if your provider supports that.
+
+![It continues with the screen off, waits while somebody watches, and goes on where it stopped.](docs/diagrams/tour/queue.svg)
+
+[How a film comes in](docs/architecture.md#bringing-a-title-in)
+
+<img src="docs/images/showcase/sealed.webp" alt="Sealed, and without internet access. The setup page and the storage of the add-on." width="100%">
+
+### Sealed, and without internet access
+
+Films are stored in sealed blocks, each film with its own key. Only StreamCore on this device can open them. This app cannot go online and never sees a server address or password: StreamCore opens the stream and passes on the content. Films stay until you remove them.
+
+![Every block has a seal; the app never has internet access, an address or a password.](docs/diagrams/tour/sealed.svg)
+
+[Sealed storage](docs/architecture.md#sealed-storage)
+
+### Save locally
+
+Do you want a film as an ordinary file? Switch on **Save locally** in StreamCore, under Settings → Add-ons → Watch without internet. Then it stands at every title that is ready. Your device asks for your screen lock first.
+
+![A title that is ready, the screen lock, and a file in the place you choose.](docs/diagrams/tour/keep.svg)
+
+Only store what you are allowed to keep.
+
+### StreamCore decides, this app keeps
+
+![StreamCore opens the stream of your provider; this app stores the film and gives it back to the player.](docs/diagrams/tour/flow.svg)
+
+[Architecture](docs/architecture.md)
+
+## Get started
+
+![Install next to StreamCore, allow once, tap the button at a film.](docs/diagrams/tour/start.svg)
+
+1. Install a [test build of StreamCore](https://github.com/onassau/StreamCore/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess) from build 122 and a test build of this app.
+2. Open StreamCore. It finds the add-on; tap **Trust and link** and allow access.
+3. Open a film and tap **Make available offline**.
+
+## Versions
+
+<!-- versions -->
+| App | Signed release | Development version | Test build |
+| --- | --- | --- | --- |
+| [StreamCore](https://github.com/onassau/StreamCore/tree/develop) | [v0.8.1 (build 113)](https://github.com/onassau/StreamCore/releases/tag/v0.8.1) | [see its develop branch](https://github.com/onassau/StreamCore/tree/develop#versions) | [latest from develop](https://github.com/onassau/StreamCore/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess) |
+| [Metadata Companion](https://github.com/onassau/StreamCore-MetadataCompanion/tree/develop) | [v0.8.1 (build 22)](https://github.com/onassau/StreamCore-MetadataCompanion/releases/tag/v0.8.1) | [see its develop branch](https://github.com/onassau/StreamCore-MetadataCompanion/tree/develop#versions) | [latest from develop](https://github.com/onassau/StreamCore-MetadataCompanion/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess) |
+| [Synced Devices Mesh](https://github.com/onassau/StreamCore-SyncedDevicesMesh/tree/develop) | [v0.8.1 (build 22)](https://github.com/onassau/StreamCore-SyncedDevicesMesh/releases/tag/v0.8.1) | [see its develop branch](https://github.com/onassau/StreamCore-SyncedDevicesMesh/tree/develop#versions) | [latest from develop](https://github.com/onassau/StreamCore-SyncedDevicesMesh/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess) |
+| [Offline Travel Cinema](https://github.com/onassau/StreamCore-OfflineTravelCinema/tree/develop) | not yet | **v0.1.0 (build 1)** | [latest from develop](https://github.com/onassau/StreamCore-OfflineTravelCinema/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess) |
+<!-- /versions -->
+
+![Tested, then signed after approval by the owner, then an update for your installed app.](docs/diagrams/tour/versions.svg)
+
+A test build is a debug build, not a release. Open the newest successful run and download the APK under **Artifacts**; this needs a GitHub login. Every test build has its own temporary signature, so Android will not install it over another one. Removing the app also deletes the films in it.
+
+Needs StreamCore build 122 or later. [Compatibility per build](https://github.com/onassau/StreamCore/blob/develop/docs/compatibility.md)
+
+**What is tested:** both apps together on an Android 14 emulator, with a test server. What still has to be confirmed on a real phone is in the [test overview](docs/testing.md).
+
+> The panels show the real apps on a test system, with fictional films; the drawn pictures are illustrations.
+
+## Where it is going — roadmap
+
+![Now: one device. Next: trips, a simple screen for children, preparing another device. Later: a film night on the TV.](docs/diagrams/tour/roadmap.svg)
+
+First planning a whole trip with a check before you leave and a simple screen for children. Then preparing the tablet from your own phone, through [Synced Devices Mesh](https://github.com/onassau/StreamCore-SyncedDevicesMesh). Later a film night: a film that is ready at home and plays on the TV without a hitch. These are plans, not claims about what exists.
+
+## For developers
+
+Independent Android application, package `nl.streamcore.offline`. JDK 17, Android SDK 35, Gradle 8.9:
+
+```sh
+gradle :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+```
+
+[Architecture](docs/architecture.md) · [Tests](docs/testing.md) · [Branches](docs/branches.md) · [Releasing](docs/release-process.md) · [Security checks](docs/continuous-security.md) · [Maintainer guide](AGENTS.md)
+
+## Help
+
+[Report a problem](https://github.com/onassau/StreamCore-OfflineTravelCinema/issues) · [StreamCore](https://github.com/onassau/StreamCore) · [Metadata Companion](https://github.com/onassau/StreamCore-MetadataCompanion) · [Synced Devices Mesh](https://github.com/onassau/StreamCore-SyncedDevicesMesh)
+
+Made by **oNassau**.

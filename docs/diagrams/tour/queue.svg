@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" role="img" aria-labelledby="title description">
+<title id="title">It arranges itself</title>
+<desc id="description">It continues with the screen off, waits while somebody is watching, and goes on where it stopped.</desc>
+<rect width="720" height="306" rx="22" fill="#0c1917"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="18" y="68" width="202.667" height="218" rx="14" fill="#192c28" stroke="#36584f" stroke-width="1"/>
+<text x="119.333" y="46" font-size="24" fill="#c0d3ca" font-weight="700" text-anchor="middle">1. Screen off</text>
+<rect x="81.3333" y="84" width="76" height="116" rx="16" fill="#0a1311" stroke="#a1e8c1" stroke-width="3"/>
+<rect x="107.333" y="91" width="24" height="4" rx="2" fill="#a1e8c1" stroke="none" stroke-width="0"/>
+<path d="M131.333 160a22 22 0 1 1 -14 -38a18 18 0 0 0 14 38z" fill="#ffde99"/>
+<text x="119.333" y="247" font-size="19" fill="#f2faf6" text-anchor="middle">it simply</text>
+<text x="119.333" y="272" font-size="19" fill="#f2faf6" text-anchor="middle">continues</text>
+<path d="M231.667 166l12 11l-12 11" fill="none" stroke="#a1e8c1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="258.667" y="68" width="202.667" height="218" rx="14" fill="#192c28" stroke="#36584f" stroke-width="1"/>
+<text x="360" y="46" font-size="24" fill="#c0d3ca" font-weight="700" text-anchor="middle">2. Watching?</text>
+<rect x="282" y="90" width="56" height="104" rx="16" fill="#0a1311" stroke="#a1e8c1" stroke-width="3"/>
+<rect x="298" y="97" width="24" height="4" rx="2" fill="#a1e8c1" stroke="none" stroke-width="0"/>
+<rect x="382" y="90" width="56" height="104" rx="16" fill="#0a1311" stroke="#36584f" stroke-width="3"/>
+<rect x="398" y="97" width="24" height="4" rx="2" fill="#36584f" stroke="none" stroke-width="0"/>
+<path d="M302 130l20 12l-20 12z" fill="#a1e8c1" stroke="#a1e8c1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M403 130v24m14 -24v24" fill="none" stroke="#ffde99" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="360" y="247" font-size="19" fill="#f2faf6" text-anchor="middle">that comes first,</text>
+<text x="360" y="272" font-size="19" fill="#f2faf6" text-anchor="middle">it waits</text>
+<path d="M472.333 166l12 11l-12 11" fill="none" stroke="#a1e8c1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="499.333" y="68" width="202.667" height="218" rx="14" fill="#192c28" stroke="#36584f" stroke-width="1"/>
+<text x="600.667" y="46" font-size="24" fill="#a1e8c1" font-weight="700" text-anchor="middle">3. Interrupted?</text>
+<rect x="562.667" y="84" width="76" height="116" rx="16" fill="#0a1311" stroke="#a1e8c1" stroke-width="3"/>
+<rect x="588.667" y="91" width="24" height="4" rx="2" fill="#a1e8c1" stroke="none" stroke-width="0"/>
+<rect x="574.667" y="138" width="52" height="10" rx="5" fill="#0c1917" stroke="#36584f" stroke-width="1"/>
+<rect x="574.667" y="138" width="34" height="10" rx="5" fill="#a1e8c1" stroke="none" stroke-width="0"/>
+<text x="600.667" y="174" font-size="18" fill="#f2faf6" font-weight="700" text-anchor="middle">67%</text>
+<text x="600.667" y="247" font-size="19" fill="#f2faf6" text-anchor="middle">it goes on where</text>
+<text x="600.667" y="272" font-size="19" fill="#f2faf6" text-anchor="middle">it stopped</text>
+</g>
+</svg>

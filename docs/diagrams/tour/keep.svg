@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" role="img" aria-labelledby="title description">
+<title id="title">Save locally</title>
+<desc id="description">A title that is ready can also become an ordinary file, after the screen lock and in a place that you choose.</desc>
+<rect width="720" height="306" rx="22" fill="#0c1917"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="18" y="68" width="202.667" height="218" rx="14" fill="#192c28" stroke="#36584f" stroke-width="1"/>
+<text x="119.333" y="46" font-size="24" fill="#c0d3ca" font-weight="700" text-anchor="middle">1. Ready</text>
+<svg x="83.3333" y="88" width="72" height="102" viewBox="0 0 100 140" preserveAspectRatio="none"><rect width="100" height="140" rx="9" fill="#7a3d2a"/><circle cx="68" cy="38" r="19" fill="#ffde99"/><path d="M0 81L37 28L69 80L88 58L100 82V126H0Z" fill="#f0a988"/><path d="M0 68L29 90L68 62L100 99V132Q100 140 92 140H8Q0 140 0 132Z" fill="#43200f"/></svg>
+<path d="M159.333 182l6 6l11 -13" fill="none" stroke="#a1e8c1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="119.333" y="247" font-size="19" fill="#f2faf6" text-anchor="middle">a film that is</text>
+<text x="119.333" y="272" font-size="19" fill="#f2faf6" text-anchor="middle">on the device</text>
+<path d="M231.667 166l12 11l-12 11" fill="none" stroke="#a1e8c1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="258.667" y="68" width="202.667" height="218" rx="14" fill="#192c28" stroke="#36584f" stroke-width="1"/>
+<text x="360" y="46" font-size="24" fill="#c0d3ca" font-weight="700" text-anchor="middle">2. Screen lock</text>
+<rect x="326" y="134" width="68" height="54" rx="10" fill="#23463b" stroke="#a1e8c1" stroke-width="4"/>
+<path d="M340 132v-14a20 20 0 0 1 40 0v14" fill="none" stroke="#a1e8c1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="360" cy="160" r="7" fill="#a1e8c1"/>
+<text x="360" y="247" font-size="19" fill="#f2faf6" text-anchor="middle">your device</text>
+<text x="360" y="272" font-size="19" fill="#f2faf6" text-anchor="middle">asks first</text>
+<path d="M472.333 166l12 11l-12 11" fill="none" stroke="#a1e8c1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="499.333" y="68" width="202.667" height="218" rx="14" fill="#192c28" stroke="#36584f" stroke-width="1"/>
+<text x="600.667" y="46" font-size="24" fill="#a1e8c1" font-weight="700" text-anchor="middle">3. Your file</text>
+<path d="M566.667 92h44l24 24v72h-68z" fill="#23463b" stroke="#a1e8c1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M592.667 134l22 13l-22 13z" fill="#a1e8c1" stroke="#a1e8c1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600.667" y="247" font-size="19" fill="#f2faf6" text-anchor="middle">in the place</text>
+<text x="600.667" y="272" font-size="19" fill="#f2faf6" text-anchor="middle">you choose</text>
+</g>
+</svg>

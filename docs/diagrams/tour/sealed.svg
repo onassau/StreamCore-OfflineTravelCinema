@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-labelledby="title description">
+<title id="title">Sealed on the device</title>
+<desc id="description">The film is stored in blocks that each have a seal. Only StreamCore on this device can open them. The app has no internet permission and no address or password.</desc>
+<rect width="720" height="320" rx="22" fill="#0c1917"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="168" y="48" font-size="28" fill="#c0d3ca" font-weight="700" text-anchor="middle">On the device</text>
+<text x="542" y="48" font-size="28" fill="#a1e8c1" font-weight="700" text-anchor="middle">What this app never has</text>
+<rect x="18" y="68" width="300" height="232" rx="14" fill="#192c28" stroke="#36584f" stroke-width="1"/>
+<rect x="382" y="68" width="320" height="232" rx="14" fill="#192c28" stroke="#36584f" stroke-width="1"/>
+<path d="M330 184h40m-16 -16l16 16l-16 16" fill="none" stroke="#a1e8c1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="88" width="52" height="36" rx="8" fill="#23463b" stroke="#a1e8c1" stroke-width="2"/>
+<path d="M67.6 107l4.8 4.8l8.8 -10.4" fill="none" stroke="#a1e8c1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="110" y="88" width="52" height="36" rx="8" fill="#23463b" stroke="#a1e8c1" stroke-width="2"/>
+<path d="M129.6 107l4.8 4.8l8.8 -10.4" fill="none" stroke="#a1e8c1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="172" y="88" width="52" height="36" rx="8" fill="#23463b" stroke="#a1e8c1" stroke-width="2"/>
+<path d="M191.6 107l4.8 4.8l8.8 -10.4" fill="none" stroke="#a1e8c1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="234" y="88" width="52" height="36" rx="8" fill="#23463b" stroke="#a1e8c1" stroke-width="2"/>
+<path d="M253.6 107l4.8 4.8l8.8 -10.4" fill="none" stroke="#a1e8c1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="134" width="52" height="36" rx="8" fill="#23463b" stroke="#a1e8c1" stroke-width="2"/>
+<path d="M67.6 153l4.8 4.8l8.8 -10.4" fill="none" stroke="#a1e8c1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="110" y="134" width="52" height="36" rx="8" fill="#23463b" stroke="#a1e8c1" stroke-width="2"/>
+<path d="M129.6 153l4.8 4.8l8.8 -10.4" fill="none" stroke="#a1e8c1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="172" y="134" width="52" height="36" rx="8" fill="#23463b" stroke="#a1e8c1" stroke-width="2"/>
+<path d="M191.6 153l4.8 4.8l8.8 -10.4" fill="none" stroke="#a1e8c1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="234" y="134" width="52" height="36" rx="8" fill="#23463b" stroke="#a1e8c1" stroke-width="2"/>
+<path d="M253.6 153l4.8 4.8l8.8 -10.4" fill="none" stroke="#a1e8c1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="180" width="52" height="36" rx="8" fill="#23463b" stroke="#a1e8c1" stroke-width="2"/>
+<path d="M67.6 199l4.8 4.8l8.8 -10.4" fill="none" stroke="#a1e8c1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="110" y="180" width="52" height="36" rx="8" fill="#23463b" stroke="#a1e8c1" stroke-width="2"/>
+<path d="M129.6 199l4.8 4.8l8.8 -10.4" fill="none" stroke="#a1e8c1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="172" y="180" width="52" height="36" rx="8" fill="#23463b" stroke="#a1e8c1" stroke-width="2"/>
+<path d="M191.6 199l4.8 4.8l8.8 -10.4" fill="none" stroke="#a1e8c1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="234" y="180" width="52" height="36" rx="8" fill="#23463b" stroke="#a1e8c1" stroke-width="2"/>
+<path d="M253.6 199l4.8 4.8l8.8 -10.4" fill="none" stroke="#a1e8c1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="168" y="252" font-size="19" fill="#c0d3ca" text-anchor="middle">Every block has a seal,</text>
+<text x="168" y="277.65" font-size="19" fill="#c0d3ca" text-anchor="middle">only StreamCore opens it</text>
+<rect x="414" y="96" width="256" height="36" rx="18" fill="#192c28" stroke="#f09a8c" stroke-width="2"/>
+<text x="542" y="120.84" font-size="19" fill="#f2faf6" font-weight="700" text-anchor="middle">Internet access</text>
+<path d="M432.6 108.6l10.8 10.8m0 -10.8l-10.8 10.8" fill="none" stroke="#f09a8c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="414" y="158" width="256" height="36" rx="18" fill="#192c28" stroke="#f09a8c" stroke-width="2"/>
+<text x="542" y="182.84" font-size="19" fill="#f2faf6" font-weight="700" text-anchor="middle">Server address</text>
+<path d="M432.6 170.6l10.8 10.8m0 -10.8l-10.8 10.8" fill="none" stroke="#f09a8c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="414" y="220" width="256" height="36" rx="18" fill="#192c28" stroke="#f09a8c" stroke-width="2"/>
+<text x="542" y="244.84" font-size="19" fill="#f2faf6" font-weight="700" text-anchor="middle">Password</text>
+<path d="M432.6 232.6l10.8 10.8m0 -10.8l-10.8 10.8" fill="none" stroke="#f09a8c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -31,6 +31,7 @@ internal class Halt(val reason: OfflineReason) : IOException(reason.name)
 internal class Transfers(private val shelf: Shelf, private val source: () -> Source, private val blocked: () -> OfflineReason?,
     private val check: (Sealed, Long) -> Boolean = ::playable, private val pause: (suspend (Long) -> Unit)? = null) {
     private val one = Mutex()
+    val busy get() = one.isLocked
     private val wake = Channel<Unit>(Channel.CONFLATED)
     /** Something was added or somebody asked to try now: a pause between two attempts ends. */
     fun poke() { wake.trySend(Unit) }

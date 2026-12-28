@@ -1,0 +1,31 @@
+# Releasing Offline Travel Cinema
+
+`feature/*` → PR → `develop` → `release/vX.Y.Z` → sign, test, publish → PR → `main` → PR → `develop`
+
+Nothing is published without the owner starting and approving the workflow. **There is no signed release yet.**
+
+## Every release
+
+1. On `develop`: `versionName` and a higher `versionCode` in `app/build.gradle.kts`, `docs/versions.json`, and `docs/releases/v<versionName>.md`. Its first line is the release title: `# StreamCore-OfflineTravelCinema v<versionName> — <subject>`.
+2. Create `release/v<versionName>` from verified `develop`, with the history of `main` included.
+3. Wait until **Android CI** is green as a push run on that branch.
+4. Optional: run **Signed preview APK** there. It delivers the signed APK as an artifact for a test on real devices and publishes nothing.
+5. Run **Signed release APK** there, tick the confirmation, and approve the `offlinecinema-signing` environment after checking branch and commit. The tag and the release appear only after signing, certificate check, installation test and scans.
+6. Merge the release branch into `main` by PR, then bring `main` back into `develop` by PR. Never move the tag.
+
+Both workflows build without secrets, sign in a separate job that does not check out source, install the APK on an Android 10 emulator, and upgrade in place from the previous release when there is one. The scanner digest in both workflows must match `tools/security_scan.py`.
+
+## Signing identity
+
+| What | Where |
+| --- | --- |
+| Environment `offlinecinema-signing` | Owner approval required; only `release/v*` branches |
+| `OFFLINECINEMA_SIGNING_KEYSTORE_B64`, `OFFLINECINEMA_SIGNING_KEYSTORE_PASSWORD` | Secrets of that environment only |
+| `OFFLINECINEMA_CERT_SHA256` | Variable of that environment |
+| Key | Owner only: PKCS#12, alias `offlinecinema-release` |
+
+Certificate SHA-256: `0000000000000000000000000000000000000000000000000000000000000000`
+
+These zeros are a placeholder, and the names above follow the pattern of the other apps. Before the first release the owner confirms the names and gives the public fingerprint, which then goes into both workflows and this page. Until then signing always stops: a certificate with this fingerprint does not exist. `tools/test_release_signing.py` proves in Android CI, with throwaway keys, that a wrong key, a missing secret or another fingerprint never gives an APK.
+
+The key belongs to this app only. Never create a replacement: Android refuses updates from another signer.

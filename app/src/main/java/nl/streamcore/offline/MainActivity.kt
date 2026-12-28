@@ -146,7 +146,8 @@ class MainActivity : ComponentActivity() {
 }
 @Composable private fun Title(item: OfflineItem, poster: (String) -> ByteArray?, act: (String) -> Unit) {
     var menu by remember { mutableStateOf(false) }; var sure by remember { mutableStateOf(false) }
-    val image by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, item.id) { value = withContext(Dispatchers.IO) { runCatching { poster(item.id)?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() } }.getOrNull() } }
+    var image by remember(item.id) { mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null) }
+    LaunchedEffect(item.id) { image = withContext(Dispatchers.IO) { runCatching { poster(item.id)?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() } }.getOrNull() } }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(width = 52.dp, height = 78.dp).clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) { image?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {

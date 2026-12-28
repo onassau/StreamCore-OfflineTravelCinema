@@ -61,10 +61,16 @@ class OfflineRenderTest:RenderBase(){
         put(find("MOVIE","The Lattice 2"),null,OfflineState.WAITING,.3,3_100_000_000,OfflineReason.WATCHING)
         put(find("MOVIE","House of the First Flame"),null,OfflineState.FAILED,.1,1_900_000_000,OfflineReason.GONE)
         settle(4000)
-        tap("Series");settle(6000);open("Silent Orbit");settle(3000);shot("offline-serie");tree("offline-serie")
-        back()
+        tap("Series");settle(6000);open("Silent Orbit");settle(2000)
+        tap("Afspelen",0);settle(4000)
+        var series:Media?=null;var episodes=emptyList<Media>()
+        show.onActivity{a->androidx.lifecycle.ViewModelProvider(a)[MainModel::class.java].let{series=it.selectedSeries;episodes=it.episodes}}
+        for((i,e) in episodes.filter{it.season==1}.sortedBy{it.episode}.distinctBy{it.episode}.take(3).withIndex())put(e,series,if(i<2)OfflineState.READY else OfflineState.LOADING,if(i<2)1.0 else .6,900_000_000)
+        settle(5000);shot("offline-episodes");tree("offline-episodes")
+        repeat(2){back()}
         tap("Bibliotheek");settle(4000);shot("offline-library-entry");tap("Offline");settle(5000);shot("offline-library");tree("offline-library")
         ui.onAllNodesWithTag("offline-tile")[0].performClick();settle(3000);shot("offline-sheet");back()
+        ui.onAllNodesWithTag("offline-tile")[3].performClick();settle(3000);shot("offline-sheet-series");back()
         assertFalse(OfflinePreferences.save(app))
         repeat(5){ui.onNodeWithTag("offline-plane").performClick()};settle(1500)
         assertTrue("Five taps switch it on",OfflinePreferences.save(app))

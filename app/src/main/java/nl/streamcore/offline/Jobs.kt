@@ -69,7 +69,8 @@ internal object Offline {
 /**
  * Keeps a transfer going with the screen off. A person started it, so on Android 14 and later it runs as the task that
  * Android made for that, and before that as a visible service. After a restart Android allows neither until an app is
- * opened; an ordinary task that survives the restart carries on until then.
+ * opened. So an ordinary task that Android itself remembers always stands beside it, also because some brands never
+ * tell an app about the restart. Only one of the two brings something in; the other one waits its turn.
  */
 internal object Jobs {
     private const val BY_USER = 1
@@ -77,8 +78,13 @@ internal object Jobs {
     fun start(context: Context) {
         val app = context.applicationContext; val jobs = app.getSystemService(JobScheduler::class.java)
         if (!Offline.shelf(app).active()) { jobs.cancelAll(); return }
+        // Android starts nothing until the rules allow it, so say here already what the titles wait for.
+        Offline.blocked(app)?.let { reason ->
+            val shelf = Offline.shelf(app)
+            for (i in shelf.items()) if (i.state == OfflineState.QUEUED || i.state == OfflineState.LOADING && !Offline.transfers(app).busy || i.state == OfflineState.WAITING && i.reason != reason) shelf.waiting(i.id, reason)
+        }
         if (Build.VERSION.SDK_INT >= 34) {
-            if (jobs.getPendingJob(BY_USER) != null || schedule(app, jobs, true)) { jobs.cancel(ORDINARY); return }
+            if (jobs.getPendingJob(BY_USER) == null) schedule(app, jobs, true)
         } else if (!TransferService.running && Offline.blocked(app) == null) runCatching { app.startForegroundService(Intent(app, TransferService::class.java)) }
         if (jobs.getPendingJob(ORDINARY) == null) schedule(app, jobs, false)
     }
@@ -87,10 +93,11 @@ internal object Jobs {
     private fun schedule(app: Context, jobs: JobScheduler, byUser: Boolean): Boolean {
         val rules = Rules(app)
         val network = NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).apply { if (rules.wifiOnly) addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED) }.build()
-        val left = Offline.shelf(app).items().filter { it.state in Shelf.ACTIVE }.sumOf { if (it.total > 0) it.total - it.have else 1L shl 30 }
+        // No estimate of the size: Android holds back a task that it expects not to finish in time on this connection, and
+        // a film is too large for the time of an ordinary task. Every part that arrives counts, so an end halfway is fine.
         return runCatching {
             val job = JobInfo.Builder(if (byUser) BY_USER else ORDINARY, ComponentName(app, TransferJob::class.java)).setRequiredNetwork(network)
-                .setRequiresCharging(rules.chargingOnly).setEstimatedNetworkBytes(left.coerceAtLeast(1), 0).setPersisted(!byUser)
+                .setRequiresCharging(rules.chargingOnly).setPersisted(!byUser)
             if (byUser && Build.VERSION.SDK_INT >= 34) job.setUserInitiated(true)
             jobs.schedule(job.build()) == JobScheduler.RESULT_SUCCESS
         }.getOrDefault(false)
@@ -114,8 +121,7 @@ class TransferJob : JobService() {
         notify()
         work = scope.launch {
             var shown = 0L
-            val done = Offline.transfers(this@TransferJob).run { have, total ->
-                if (Build.VERSION.SDK_INT >= 34) runCatching { updateEstimatedNetworkBytes(p, total, 0); updateTransferredNetworkBytes(p, have, 0) }
+            val done = Offline.transfers(this@TransferJob).run { _, _ ->
                 val now = android.os.SystemClock.elapsedRealtime(); if (now - shown > 2_000) { shown = now; notify() }
             }
             Notices.result(this@TransferJob, shelf)
