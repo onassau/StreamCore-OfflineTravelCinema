@@ -41,7 +41,7 @@ What it does not protect against: somebody who can unlock the device can watch i
 
 ## Save locally
 
-Off until you switch it on in StreamCore, under Settings → Add-ons → Watch without internet, or with five quick taps on the airplane in the Offline library. It then appears at every title that is ready. Android asks for the screen lock, you choose a place, and an ordinary film file is written there. That file is outside the protection of this app.
+Off until you switch it on in StreamCore, under Settings → Add-ons → Watch without internet. It then appears at every title that is ready. Android asks for the screen lock, you choose a place, and an ordinary film file is written there. That file is outside the protection of this app.
 
 ## Trust between the apps
 
