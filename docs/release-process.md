@@ -8,7 +8,7 @@ Nothing is published without the owner starting and approving the workflow. **Th
 
 1. On `develop`: `versionName` and a higher `versionCode` in `app/build.gradle.kts`, `docs/versions.json`, and `docs/releases/v<versionName>.md`. Its first line is the release title: `# StreamCore-OfflineTravelCinema v<versionName> — <subject>`.
 2. Create `release/v<versionName>` from verified `develop`, with the history of `main` included.
-3. Wait until **Android CI** is green as a push run on that branch.
+3. Wait until **Android CI** and **Ecosystem Integration Gate** are green as push runs on that branch. The [Ecosystem Integration Gate](https://github.com/onassau/StreamCore/blob/develop/docs/ecosystem-gate.md) tests this app together with the versions of the other three that would be published now.
 4. Optional: run **Signed preview APK** there. It delivers the signed APK as an artifact for a test on real devices and publishes nothing.
 5. Run **Signed release APK** there, tick the confirmation, and approve the `offlinecinema-signing` environment after checking branch and commit. The tag and the release appear only after signing, certificate check, installation test and scans.
 6. Merge the release branch into `main` by PR, then bring `main` back into `develop` by PR. Never move the tag.
