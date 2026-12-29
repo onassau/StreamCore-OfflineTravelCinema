@@ -21,12 +21,12 @@ Both workflows build without secrets, sign in a separate job that does not check
 | --- | --- |
 | Environment `offlinecinema-signing` | Owner approval required; only `release/v*` branches |
 | `OFFLINECINEMA_SIGNING_KEYSTORE_B64`, `OFFLINECINEMA_SIGNING_KEYSTORE_PASSWORD` | Secrets of that environment only |
-| `OFFLINECINEMA_CERT_SHA256` | Variable of that environment |
+| `OFFLINECINEMA_CERT_SHA256` | Variable of that environment: the fingerprint below |
 | Key | Owner only: PKCS#12, alias `offlinecinema-release` |
 
-Certificate SHA-256: `0000000000000000000000000000000000000000000000000000000000000000`
+Certificate SHA-256: `4fb4dc78365da6ffd66c0a95d8528e9a5162db39583b58efc02f24ac05dfe144`
 
-These zeros are a placeholder, and the names above follow the pattern of the other apps. Before the first release the owner confirms the names and gives the public fingerprint, which then goes into both workflows and this page. Until then signing always stops: a certificate with this fingerprint does not exist. `tools/test_release_signing.py` proves in Android CI, with throwaway keys, that a wrong key, a missing secret or another fingerprint never gives an APK.
+The owner gave this public fingerprint and confirmed the names above on 29 December 2026 (RSA 3072, valid until 15 May 2054). It stands in both workflows and on this page. The variable may be written with or without colons. No APK has been signed with this key in a workflow yet. `tools/test_release_signing.py` proves in Android CI, with throwaway keys, that a wrong key, a missing secret or another fingerprint never gives an APK.
 
 The key belongs to this app only. Never create a replacement: Android refuses updates from another signer.
 

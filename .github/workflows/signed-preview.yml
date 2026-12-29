@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 env:
   # Public fingerprint of the permanent Offline Travel Cinema certificate. Android accepts updates from this signer only.
-  OFFLINECINEMA_RELEASE_CERT_SHA256: 0000000000000000000000000000000000000000000000000000000000000000
+  OFFLINECINEMA_RELEASE_CERT_SHA256: 4fb4dc78365da6ffd66c0a95d8528e9a5162db39583b58efc02f24ac05dfe144
 jobs:
   build:
     if: inputs.sign_candidate == true
@@ -115,6 +115,8 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$SIGNING_KEY_B64" && test -n "$SIGNING_PASSWORD" || { echo "Signing secrets missing; no distributable APK will be published."; exit 1; }
+          # keytool and most tools show the fingerprint with colons; both ways of writing are fine.
+          EXPECTED_CERT="${EXPECTED_CERT//:/}"
           [[ "$EXPECTED_CERT" =~ ^[0-9a-fA-F]{64}$ ]] || { echo "Expected certificate SHA-256 missing or invalid."; exit 1; }
           test "${EXPECTED_CERT,,}" = "$PINNED_CERT" || { echo "Environment fingerprint differs from the reviewed fingerprint in this workflow."; exit 1; }
           umask 077

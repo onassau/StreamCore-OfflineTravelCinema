@@ -85,6 +85,7 @@ def main():
         good = {"SIGNING_KEY_B64": key, "SIGNING_PASSWORD": password, "EXPECTED_CERT": cert, "PINNED_CERT": cert.lower()}
         cases = {
             "correct key signs": (None, {}),
+            "fingerprint with colons": (None, {"EXPECTED_CERT": ":".join(cert[i:i + 2] for i in range(0, 64, 2)).upper()}),
             "APK signed by another certificate": ("does not match pinned", {"SIGNING_KEY_B64": other_key, "SIGNING_PASSWORD": other_password}),
             "environment fingerprint differs": ("differs from the reviewed", {"EXPECTED_CERT": "a" * 64}),
             "missing fingerprint": ("missing or invalid", {"EXPECTED_CERT": ""}),
