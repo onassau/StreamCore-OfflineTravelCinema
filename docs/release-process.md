@@ -13,7 +13,7 @@ Nothing is published without the owner starting and approving the workflow. **Th
 5. Run **Signed release APK** there, tick the confirmation, and approve the `offlinecinema-signing` environment after checking branch and commit. The tag and the release appear only after signing, certificate check, installation test and scans.
 6. Merge the release branch into `main` by PR, then bring `main` back into `develop` by PR. Never move the tag.
 
-Both workflows build without secrets, sign in a separate job that does not check out source, install the APK on an Android 10 emulator, and upgrade in place from the previous release when there is one. The scanner digest in both workflows must match `tools/security_scan.py`.
+Both workflows first check that the environment waits for a required reviewer, and stop when it does not. They build without secrets, sign in a separate job that does not check out source, install the APK on an Android 10 emulator, and upgrade in place from the previous release when there is one. The scanner digest in both workflows must match `tools/security_scan.py`.
 
 ## Signing identity
 

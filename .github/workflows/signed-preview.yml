@@ -25,6 +25,18 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Require owner approval before signing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Without required reviewers GitHub would hand the key to the sign job at once, so stop before anything is built.
+          rules=$(gh api "repos/$GITHUB_REPOSITORY/environments/offlinecinema-signing" --jq '[.protection_rules[]? | select(.type == "required_reviewers")]')
+          reviewers=$(jq '[.[].reviewers[]?] | length' <<< "$rules")
+          [[ "$reviewers" =~ ^[1-9][0-9]*$ ]] || { echo "Environment offlinecinema-signing has no required reviewers. Nothing is signed."; exit 1; }
+          echo "Signing waits for approval: $reviewers required reviewer(s)."
+          jq -r '.[] | "Prevent self-review: \(.prevent_self_review // false)"' <<< "$rules"
       - name: Require reviewed release head and successful tests
         env:
           GH_TOKEN: ${{ github.token }}
