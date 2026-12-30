@@ -26,7 +26,7 @@ Both workflows first check that the environment waits for a required reviewer, a
 
 Certificate SHA-256: `4fb4dc78365da6ffd66c0a95d8528e9a5162db39583b58efc02f24ac05dfe144`
 
-The owner gave this public fingerprint and confirmed the names above on 29 December 2026 (RSA 3072, valid until 15 May 2054). It stands in both workflows and on this page. The variable may be written with or without colons. No APK has been signed with this key in a workflow yet. `tools/test_release_signing.py` proves in Android CI, with throwaway keys, that a wrong key, a missing secret or another fingerprint never gives an APK.
+The owner gave this public fingerprint and confirmed the names above on 29 December 2026 (RSA 3072, valid until 15 May 2054). It stands in both workflows and on this page. The variable may be written with or without colons. The first APK signed with it is the [signed preview of 30 December 2026](https://github.com/onassau/StreamCore-OfflineTravelCinema/actions/runs/52641358548), after approval by the owner; it was not published. `tools/test_release_signing.py` proves in Android CI, with throwaway keys, that a wrong key, a missing secret or another fingerprint never gives an APK.
 
 The key belongs to this app only. Never create a replacement: Android refuses updates from another signer.
 
