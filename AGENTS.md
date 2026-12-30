@@ -2,7 +2,7 @@
 
 Owner-authorized 28 December 2026, as a separate add-on because keeping media on the device is not part of StreamCore itself. One branch per increment, started from verified `develop` and merged back by PR; see [branching](docs/branches.md). Integrate approved work when all mandatory checks succeed. Signed publication is always started and approved by the owner; a debug build is never official.
 
-Branch names (owner decision, 30 December 2026, the same in all four repositories): `feature/vX.Y.Z-topic`, `hotfix/vX.Y.Z-topic`, `chore/topic`, `release/vX.Y.Z`. Never push work on an automatically assigned name such as `claude/...`; see [branching](docs/branches.md).
+Branch names (confirmed by the owner, 30 December 2026, the same in all four repositories): `feature/v000-topic`, `fix/v000-topic`, `chore/topic`, `release/vX.Y.Z`. Never push work on an automatically assigned name such as `claude/...`; see [branching](docs/branches.md).
 
 What always holds:
 
