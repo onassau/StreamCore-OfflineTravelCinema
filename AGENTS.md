@@ -20,7 +20,7 @@ What always holds:
 
 `app/src/main/aidl/nl/streamcore/ipc/IOfflineCall.aidl` and `app/src/main/java/nl/streamcore/ipc/OfflineWire.kt` are defined by StreamCore and must stay identical. Change them there first.
 
-Preserve the scanner, unit, lint and device checks. No force pushes, release-tag changes or signing changes. APK names follow the other apps: `StreamCore-OfflineTravelCinema-v<versionName>-b<versionCode>-debug.apk`.
+Preserve the scanner, unit, lint and device checks. No force pushes, release-tag changes or signing changes. APK names follow the other apps: `StreamCore-OfflineTravelCinema-v<versionName>-b<versionCode>-debug.apk`. Every change to the app raises `versionCode`, also when `versionName` stays the same; see [test builds](docs/release-process.md#test-builds).
 
 ## Documentation
 
