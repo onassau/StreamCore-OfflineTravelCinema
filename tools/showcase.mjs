@@ -8,7 +8,7 @@ const {chromium}=createRequire(import.meta.url)('playwright')
 const [fonts,screens,...only]=process.argv.slice(2),out=path.resolve(import.meta.dirname,'../docs/images/showcase')
 const data=(f,t)=>`data:${t};base64,${fs.readFileSync(f).toString('base64')}`
 const font=(n,w)=>`@font-face{font-family:Showcase;font-weight:${w};src:url(${data(path.join(fonts,'@fontsource',n,'files',`${n}-latin-${w}-normal.woff2`),'font/woff2')})}`
-const logo=data(path.resolve(import.meta.dirname,'../docs/images/logo.svg'),'image/svg+xml')
+const logo=data(path.resolve(import.meta.dirname,'../app/src/main/res/drawable-nodpi/offline_logo.webp'),'image/webp')
 const panels={
  hero:{size:[1600,900],glow:['#0f7f94','#4b2fb0'],phones:['offline-film-ready','offline-library','own-shelf'],
   en:['Your films.<br>Ready before<br>you leave.','On the plane, in the car, on the campsite. No internet needed.',['Two taps','Sealed','No account']]},
