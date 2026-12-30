@@ -4,6 +4,8 @@ Owner-authorized 28 December 2026, as a separate add-on because keeping media on
 
 Branch names (confirmed by the owner, 30 December 2026, the same in all four repositories): `feature/vX.Y.Z-topic`, `fix/vX.Y.Z-topic`, `chore/topic`, `release/vX.Y.Z`. Never push work on an automatically assigned name such as `claude/...`; see [branching](docs/branches.md).
 
+Updates of building blocks (owner decision, 30 December 2026): Dependabot for security leaks only, ordinary updates by hand once per version on one `chore/vX.Y.Z-updates` branch. See [updates and forks](docs/branches.md#updates-of-building-blocks--owner-decision-30-december-2026).
+
 What always holds:
 
 - **No internet permission.** This app cannot fetch anything itself. CI checks the built APK. StreamCore opens the stream and passes on the content only.
