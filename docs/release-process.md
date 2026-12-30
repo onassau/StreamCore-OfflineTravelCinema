@@ -34,6 +34,8 @@ The key belongs to this app only. Never create a replacement: Android refuses up
 
 Every repository has one key for its test builds, apart from the release key. Android CI signs the debug APK with it, so a newer test build installs over an older one and keeps its data.
 
+- **Every changed app gets its own build number** (since 30 December 2026). Raise `versionCode` in `app/build.gradle.kts` and in `docs/versions.json` in the same pull request as the change, also when `versionName` stays the same. The app shows both at the top of its screen, so two builds can be told apart. Build 1 was still used for several builds, among them the signed preview of 30 December 2026 with the old logo; from build 2 on a number stands for one version of the app. A change in documentation or CI only needs no new number.
+
 - The key is the repository secret `TEST_SIGNING_KEYSTORE_B64`. Its certificate is pinned in `tools/test-signing-certificate.txt`, and another key stops the build.
 - Without the secret, as in a fork or a Dependabot run, the APK has a temporary signature and the run shows a warning. Such a build does not install over another one.
 - The secret is available to every workflow run on a branch of this repository. It must therefore never sign a release, and the release key never signs a test build.
