@@ -55,7 +55,7 @@ private val light = lightColorScheme(
 
 @Composable internal fun Brand() {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Image(painterResource(R.drawable.brand), null, Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)))
+        Image(painterResource(R.drawable.offline_logo), null, Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)))
         Column {
             Text("StreamCore", style = MaterialTheme.typography.titleMedium)
             Text("Offline Travel Cinema", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

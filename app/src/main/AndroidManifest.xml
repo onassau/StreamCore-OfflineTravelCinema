@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.RUN_USER_INITIATED_JOBS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <queries><package android:name="nl.streamcore"/><package android:name="nl.streamcore.uat"/><intent><action android:name="nl.streamcore.action.OFFLINE_SOURCE"/></intent></queries>
-    <application android:name=".OfflineApp" android:label="StreamCore - Offline Travel Cinema" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true" android:theme="@style/AppTheme">
+    <application android:name=".OfflineApp" android:label="StreamCore - Offline Travel Cinema" android:icon="@drawable/offline_logo" android:roundIcon="@drawable/offline_logo" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true" android:theme="@style/AppTheme">
         <!-- Answers only the StreamCore that the owner allowed, with its pinned current signer; see HostGrant. -->
         <service android:name=".ShelfService" android:exported="true">
             <intent-filter><action android:name="nl.streamcore.action.OFFLINE_SERVICE"/></intent-filter>
