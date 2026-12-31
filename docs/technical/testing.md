@@ -21,14 +21,26 @@ The code that became StreamCore build 122 and this app, build 1, on an Android 1
 
 Ten device tests cover the queue, the sealed storage and writing an ordinary file. In that last one the file is byte for byte the original.
 
+## On a phone, 31 December 2026
+
+The owner used StreamCore v0.9.3 (build 164) with this app (build 2) on an own phone, with a real provider, and reported these as good:
+
+| What | Result |
+| --- | --- |
+| A whole film, with the screen off | Comes in and is ready |
+| A restart of the phone halfway | It goes on where it was |
+| Watching while something is fetched | Watching goes first |
+| **Save locally**, and the file in another player | Works |
+| A film that is ready, on the TV | Plays |
+
+Not tried yet in that round: airplane mode, the departure check, the kids screen, another device, three episodes ahead, and removing titles.
+
 ## Earlier, on a phone
 
 The owner ran three separate trial apps on an Android 17 phone. A transfer went on for seven hours at night without errors, until the phone was restarted. Sealed storage was read faster than a film needs. These were trials, not this app.
 
 ## Still to confirm on a real phone
 
-- A whole film from a real provider, with the screen off, that continues after a restart.
 - Airplane mode after a restart, with smooth picture and sound. The emulator is too slow to judge that.
-- **Save locally** from the first tap to the file: the emulator image has no screen lock and no file picker.
 - Brands that stop apps in the background more strictly than Android itself.
 - A tablet, and Android 10 to 13. There a visible service does the transfer; that was not run on a device.

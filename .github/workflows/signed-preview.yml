@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 env:
   # Public fingerprint of the permanent Offline Travel Cinema certificate. Android accepts updates from this signer only.
-  OFFLINECINEMA_RELEASE_CERT_SHA256: 0000000000000000000000000000000000000000000000000000000000000000
+  OFFLINECINEMA_RELEASE_CERT_SHA256: 4fb4dc78365da6ffd66c0a95d8528e9a5162db39583b58efc02f24ac05dfe144
 jobs:
   build:
     if: inputs.sign_candidate == true
@@ -25,6 +25,18 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Require owner approval before signing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Without required reviewers GitHub would hand the key to the sign job at once, so stop before anything is built.
+          rules=$(gh api "repos/$GITHUB_REPOSITORY/environments/offlinecinema-signing" --jq '[.protection_rules[]? | select(.type == "required_reviewers")]')
+          reviewers=$(jq '[.[].reviewers[]?] | length' <<< "$rules")
+          [[ "$reviewers" =~ ^[1-9][0-9]*$ ]] || { echo "Environment offlinecinema-signing has no required reviewers. Nothing is signed."; exit 1; }
+          echo "Signing waits for approval: $reviewers required reviewer(s)."
+          jq -r '.[] | "Prevent self-review: \(.prevent_self_review // false)"' <<< "$rules"
       - name: Require reviewed release head and successful tests
         env:
           GH_TOKEN: ${{ github.token }}
@@ -115,6 +127,8 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$SIGNING_KEY_B64" && test -n "$SIGNING_PASSWORD" || { echo "Signing secrets missing; no distributable APK will be published."; exit 1; }
+          # keytool and most tools show the fingerprint with colons; both ways of writing are fine.
+          EXPECTED_CERT="${EXPECTED_CERT//:/}"
           [[ "$EXPECTED_CERT" =~ ^[0-9a-fA-F]{64}$ ]] || { echo "Expected certificate SHA-256 missing or invalid."; exit 1; }
           test "${EXPECTED_CERT,,}" = "$PINNED_CERT" || { echo "Environment fingerprint differs from the reviewed fingerprint in this workflow."; exit 1; }
           umask 077

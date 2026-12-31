@@ -54,11 +54,14 @@ private val light = lightColorScheme(
 @Composable internal fun OfflineTheme(night: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) = MaterialTheme(colorScheme = if (night) dark else light, content = content)
 
 @Composable internal fun Brand() {
+    val context = LocalContext.current
+    val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).let { it.versionName + " · build " + it.longVersionCode } }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Image(painterResource(R.drawable.brand), null, Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)))
+        Image(painterResource(R.drawable.offline_logo), null, Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)))
         Column {
             Text("StreamCore", style = MaterialTheme.typography.titleMedium)
             Text("Offline Travel Cinema", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(t("Versie ", "Version ") + version, Modifier.testTag("app-version"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

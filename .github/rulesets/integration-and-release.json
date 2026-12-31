@@ -1,11 +1,12 @@
 {
-  "name": "Offline Travel Cinema develop and release",
+  "name": "OfflineCinema integration and release",
   "target": "branch",
   "enforcement": "active",
   "conditions": {
     "ref_name": {
       "exclude": [],
       "include": [
+        "~DEFAULT_BRANCH",
         "refs/heads/develop",
         "refs/heads/release/*"
       ]

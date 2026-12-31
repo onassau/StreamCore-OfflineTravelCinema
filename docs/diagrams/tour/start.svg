@@ -28,7 +28,7 @@
 <rect x="588.667" y="93" width="24" height="4" rx="2" fill="#a1e8c1" stroke="none" stroke-width="0"/>
 <svg x="574.667" y="108" width="52" height="72" viewBox="0 0 100 140" preserveAspectRatio="none"><rect width="100" height="140" rx="9" fill="#295170"/><circle cx="68" cy="38" r="19" fill="#ffde99"/><path d="M0 81L37 28L69 80L88 58L100 82V126H0Z" fill="#8fd2dd"/><path d="M0 68L29 90L68 62L100 99V132Q100 140 92 140H8Q0 140 0 132Z" fill="#11384c"/></svg>
 <path d="M592.667 196l6 6l11 -13" fill="none" stroke="#a1e8c1" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="600.667" y="247" font-size="19" fill="#f2faf6" text-anchor="middle">Tap the button</text>
+<text x="600.667" y="247" font-size="19" fill="#f2faf6" text-anchor="middle">Three dots,</text>
 <text x="600.667" y="272" font-size="19" fill="#f2faf6" text-anchor="middle">at a film</text>
 </g>
 </svg>

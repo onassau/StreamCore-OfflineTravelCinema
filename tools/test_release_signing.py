@@ -4,6 +4,7 @@
 No real key, secret, network or emulator. Needs ANDROID_HOME with platform 35 and build-tools 35.0.0.
 """
 import base64
+import json
 import os
 import re
 import secrets
@@ -18,6 +19,7 @@ SDK = Path(os.environ["ANDROID_HOME"])
 TOOLS = SDK / "build-tools/35.0.0"
 WORKFLOWS = ("release", "signed-preview")
 STEP = "Sign and pin certificate"
+APPROVAL = "Require owner approval before signing"
 APK = "StreamCore-OfflineTravelCinema-v9.9.9.apk"
 MANIFEST = """<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="nl.streamcore.offline"
  android:versionCode="1" android:versionName="9.9.9"><uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
@@ -63,6 +65,8 @@ def static_checks():
             assert uses_secrets == ("environment: offlinecinema-signing" in job)
             assert not (uses_secrets and "actions/checkout" in job), "The sign job never checks out source"
             assert not (uses_secrets and "cache" in job)
+            assert (APPROVAL in job) == job.startswith("build:"), "The check on approval comes before anything is built"
+            assert not uses_secrets or "    needs: build\n" in job
         assert set(re.findall(r"secrets\.(\w+)", source)) == {"OFFLINECINEMA_SIGNING_KEYSTORE_B64", "OFFLINECINEMA_SIGNING_KEYSTORE_PASSWORD"}
         assert not re.search(r"(?m)^\s*set -\w*x", source), "No command tracing"
         assert "debug.keystore" not in source and "assembleDebug" not in source
@@ -72,8 +76,35 @@ def static_checks():
     print("PASS workflow structure")
 
 
+def approval_checks():
+    """Signing may only start when GitHub waits for a reviewer. A stand-in for gh gives the settings."""
+    reviewer = {"type": "required_reviewers", "prevent_self_review": False, "reviewers": [{"type": "User", "reviewer": {"login": "owner"}}]}
+    branches = {"type": "branch_policy"}
+    cases = {
+        "a required reviewer": (True, {"protection_rules": [branches, reviewer]}),
+        "no protection": (False, {"protection_rules": []}),
+        "only a branch rule": (False, {"protection_rules": [branches]}),
+        "a reviewer rule without reviewers": (False, {"protection_rules": [{**reviewer, "reviewers": []}]}),
+        "an unknown answer": (False, {}),
+        "settings cannot be read": (False, None),
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        gh = tmp / "gh"
+        gh.write_text('#!/bin/bash\ntest -s "$ANSWER" || exit 1\ntest "$3" = --jq && jq -c "$4" "$ANSWER"\n')
+        gh.chmod(0o755)
+        for workflow in WORKFLOWS:
+            for case, (allowed, answer) in cases.items():
+                (tmp / "answer").write_text("" if answer is None else json.dumps(answer))
+                env = {**os.environ, "PATH": f"{tmp}:{os.environ['PATH']}", "ANSWER": str(tmp / "answer"), "GITHUB_REPOSITORY": "owner/app"}
+                p = subprocess.run(["bash", "-c", script(workflow, APPROVAL)], env=env, capture_output=True, text=True, timeout=30)
+                assert (p.returncode == 0) == allowed, f"{workflow}: {case}: exit {p.returncode}\n{p.stdout}{p.stderr}"
+                print("PASS", f"{workflow}: {case}")
+
+
 def main():
     static_checks()
+    approval_checks()
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         (tmp / "AndroidManifest.xml").write_text(MANIFEST)
@@ -85,6 +116,7 @@ def main():
         good = {"SIGNING_KEY_B64": key, "SIGNING_PASSWORD": password, "EXPECTED_CERT": cert, "PINNED_CERT": cert.lower()}
         cases = {
             "correct key signs": (None, {}),
+            "fingerprint with colons": (None, {"EXPECTED_CERT": ":".join(cert[i:i + 2] for i in range(0, 64, 2)).upper()}),
             "APK signed by another certificate": ("does not match pinned", {"SIGNING_KEY_B64": other_key, "SIGNING_PASSWORD": other_password}),
             "environment fingerprint differs": ("differs from the reviewed", {"EXPECTED_CERT": "a" * 64}),
             "missing fingerprint": ("missing or invalid", {"EXPECTED_CERT": ""}),

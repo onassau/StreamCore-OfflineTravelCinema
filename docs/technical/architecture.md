@@ -2,7 +2,9 @@
 
 Offline Travel Cinema keeps films and episodes on the device for [StreamCore](https://github.com/onassau/StreamCore). StreamCore decides **what** is kept and plays it. This app decides **when** it comes in, and stores it sealed.
 
-![StreamCore opens the stream and passes on the content; this app stores it sealed and gives it back to the player.](diagrams/tour/flow.svg)
+<img src="../images/showcase/flow.webp" alt="StreamCore decides, this app keeps. The menu of a film in StreamCore, and the storage of the add-on." width="100%">
+
+![StreamCore opens the stream and passes on the content; this app stores it sealed and gives it back to the player.](../diagrams/tour/flow.svg)
 
 ## Who does what
 
@@ -41,7 +43,7 @@ What it does not protect against: somebody who can unlock the device can watch i
 
 ## Save locally
 
-Off until you switch it on in StreamCore, under Settings → Add-ons → Watch without internet, or with five quick taps on the airplane in the Offline library. It then appears at every title that is ready. Android asks for the screen lock, you choose a place, and an ordinary film file is written there. That file is outside the protection of this app.
+Off until you switch it on in StreamCore, under Settings → Add-ons → Watch without internet. It then appears at every title that is ready. Android asks for the screen lock, you choose a place, and an ordinary film file is written there. That file is outside the protection of this app.
 
 ## Trust between the apps
 

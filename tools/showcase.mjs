@@ -8,16 +8,30 @@ const {chromium}=createRequire(import.meta.url)('playwright')
 const [fonts,screens,...only]=process.argv.slice(2),out=path.resolve(import.meta.dirname,'../docs/images/showcase')
 const data=(f,t)=>`data:${t};base64,${fs.readFileSync(f).toString('base64')}`
 const font=(n,w)=>`@font-face{font-family:Showcase;font-weight:${w};src:url(${data(path.join(fonts,'@fontsource',n,'files',`${n}-latin-${w}-normal.woff2`),'font/woff2')})}`
-const logo=data(path.resolve(import.meta.dirname,'../docs/images/logo.svg'),'image/svg+xml')
+const logo=data(path.resolve(import.meta.dirname,'../app/src/main/res/drawable-nodpi/offline_logo.webp'),'image/webp')
 const panels={
  hero:{size:[1600,900],glow:['#0f7f94','#4b2fb0'],phones:['offline-film-ready','offline-library','own-shelf'],
-  en:['Your films.<br>Ready before<br>you leave.','On the plane, in the car, on the campsite. No internet needed.',['One button','Sealed','No account']]},
- ready:{glow:['#0d7a55','#0f7f94'],phones:['offline-film','offline-film-loading','offline-film-ready'],
-  en:['Tap once.<br>Watch<br>anywhere.','One button with the real size. It shows how far it is, and when it is ready.']},
+  en:['Your films.<br>Ready before<br>you leave.','On the plane, in the car, on the campsite. No internet needed.',['Two taps','Sealed','No account']]},
+ ready:{glow:['#0d7a55','#0f7f94'],phones:['offline-film-menu','offline-film-loading','offline-film-ready'],
+  en:['Two taps.<br>Watch<br>anywhere.','In the three dots of every film, with the real size. One quiet line tells how far it is.']},
  library:{glow:['#4b2fb0','#0f7f94'],phones:['offline-episodes','offline-library','offline-sheet-series'],
   en:['Everything<br>that is ready,<br>together.','Films and series on your device, with what you saw and what comes next.']},
+ trip:{glow:['#0f7f94','#0d7a55'],phones:['travel-plan','travel-check-ready','travel-kids'],
+  en:['Packed.<br>Checked.<br>On your way.','Plan the trip, see that every title really plays, and hand over a simple screen.']},
+ fill:{glow:['#4b2fb0','#0d7a55'],phones:['extras-fill','extras-sheet'],
+  en:['The trip<br>packs itself.','A suggestion for the whole journey, and always the next three episodes ready.']},
+ tv:{glow:['#23305e','#0f7f94'],phones:['tv-sheet','tv-remote'],
+  en:['Film night.<br>Without<br>a hitch.','Ready during the day, on the TV in the evening. From your own device, over your own Wi-Fi.']},
  sealed:{glow:['#0d7a55','#23305e'],phones:['own-shelf','offline-settings'],
   en:['Sealed.<br>And without<br>internet access.','Every film has its own key. The add-on cannot go online and never sees a password.']},
+ away:{glow:['#0f7f94','#4b2fb0'],phones:['away-sheet','away-ready'],
+  en:['Chosen on<br>your phone.<br>Ready on<br>the tablet.','The tablet fetches the film itself, and your phone hears when it is ready.']},
+ keep:{glow:['#8a5a1e','#23305e'],phones:['offline-menu','offline-settings'],
+  en:['An ordinary<br>file? Your call.','Save locally puts a title that is ready in a place you choose. Your screen lock asks first.']},
+ flow:{glow:['#4b2fb0','#0d7a55'],phones:['offline-film-ready-menu','own-shelf'],
+  en:['StreamCore<br>decides.<br>This app keeps.','Every button is in StreamCore. This app holds the films, sealed, and knows no address.']},
+ start:{glow:['#0d7a55','#0f7f94'],phones:['offline-film-menu','offline-library'],
+  en:['Link once.<br>Then two taps<br>per film.','StreamCore finds the add-on by itself and asks you once.']},
 }
 const phone=(name,i,n,h)=>{const mid=(n-1)/2,side=n===3?Math.abs(i-mid):0,w=h*411/891
  return `<div class="phone" style="width:${w}px;height:${h}px;z-index:${10-side};transform:translateY(${n===2?(i?34:-34):side?46:0}px) scale(${side?.86:1});margin:0 ${n===3?-w*.045:16}px"><img src="${data(path.join(screens,name+'.png'),'image/png')}"></div>`}
