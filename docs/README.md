@@ -10,7 +10,7 @@ This handbook reads from front to back: first you install the app, then you disc
 
 | Page | You learn |
 | --- | --- |
-| [Installing and connecting](guide/installation.md) | Download the test build, connect with StreamCore, settings |
+| [Installing and connecting](guide/installation.md) | Download, connect with StreamCore, settings |
 
 ## 2. Everything it adds
 

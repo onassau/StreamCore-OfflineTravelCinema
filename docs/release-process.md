@@ -2,7 +2,7 @@
 
 `feature/*` → PR → `develop` → `release/vX.Y.Z` → sign, test, publish → PR → `main` → PR → `develop`
 
-Nothing is published without the owner starting and approving the workflow. **There is no signed release yet.**
+Nothing is published without the owner starting and approving the workflow. The first signed release is v0.1.0, of 31 December 2026.
 
 ## Every release
 
