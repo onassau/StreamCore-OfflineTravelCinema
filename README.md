@@ -78,9 +78,15 @@ Make the film ready during the day. In the evening, tap **Play on the TV**: your
 
 This part is in StreamCore, from build 125, and has not been tested on a physical TV yet. [How it works](https://github.com/onassau/StreamCore/blob/develop/docs/offline.md#on-the-tv)
 
+<img src="docs/images/showcase/away.webp" alt="Chosen on your phone, ready on the tablet. Choosing the tablet for a film, and the message that it is ready there." width="100%">
+
 ### Chosen on your phone, ready on the tablet
 
 Pick a film, the next episodes or your whole trip on your phone, and choose the tablet. The tablet fetches the titles itself and reports back when they are ready. Needs StreamCore from build 124 and [Synced Devices Mesh](https://github.com/onassau/StreamCore-SyncedDevicesMesh) on both devices; this add-on only on the tablet. [How it works](https://github.com/onassau/StreamCore/blob/develop/docs/offline.md#on-another-device)
+
+![You choose the film on your phone, the tablet fetches it, and your phone hears that it is ready.](docs/diagrams/tour/away.svg)
+
+<img src="docs/images/showcase/keep.webp" alt="An ordinary file? Your call. The menu of a film that is ready with Save locally, and the switch in the settings." width="100%">
 
 ### Save locally
 
@@ -90,13 +96,21 @@ Do you want a film as an ordinary file? Switch on **Save locally** in StreamCore
 
 Only store what you are allowed to keep.
 
+<img src="docs/images/showcase/flow.webp" alt="StreamCore decides, this app keeps. The menu of a film in StreamCore, and the storage of the add-on." width="100%">
+
 ### StreamCore decides, this app keeps
+
+Every button is in StreamCore. This app holds the films, sealed, and never learns where they came from.
 
 ![StreamCore opens the stream of your provider; this app stores the film and gives it back to the player.](docs/diagrams/tour/flow.svg)
 
 [Architecture](docs/architecture.md)
 
 ## Get started
+
+<img src="docs/images/showcase/start.webp" alt="Link once, then two taps per film. The menu of a film, and the Offline library." width="100%">
+
+Link it once. After that it is two taps per film.
 
 ![Install next to StreamCore, allow once, open the three dots at a film.](docs/diagrams/tour/start.svg)
 

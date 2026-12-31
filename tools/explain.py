@@ -184,6 +184,13 @@ def fill(name):
     Picture("The trip packs itself", "StreamCore suggests titles for the whole journey, notices a film without your language, and keeps a series three episodes ahead.", 306).steps([("A suggestion", pick, ["you decide what", "comes along"]), ("Your language", sound, ["checked before", "it is fetched"]), ("Three ahead", ahead, ["watched one? The", "next comes in"])]).save(name)
 
 
+def away(name):
+    def choose(q, x, y): q.phone(x - 38, y - 2, 76, 116).poster(x - 26, y + 14, 52, 58, "blue").pill(x - 30, y + 78, 60, "Tablet", MINT, MINT, BG, 14, 26)
+    def fetch(q, x, y): q.rect(x - 66, y + 12, 132, 88, 12, "#0a1311", MINT, 3).path(f"M{x:g} {y + 26:g}v32m-13 -13l13 13l13 -13", MINT, 5).rect(x - 40, y + 76, 80, 9, 4, PANEL, EDGE).rect(x - 40, y + 76, 52, 9, 4, MINT, "none", 0)
+    def told(q, x, y): q.phone(x - 38, y - 2, 76, 116).check(x, y + 42, 1.5).text(x, y + 90, "Ready", 18, MINT)
+    Picture("Chosen on your phone, ready on the tablet", "Choose a film and a tablet on your phone. The tablet fetches the film itself and tells your phone when it is ready.", 306).steps([("On your phone", choose, ["a film, a season", "or the whole trip"]), ("On the tablet", fetch, ["it fetches", "the film itself"]), ("You know", told, ["your phone hears", "when it is ready"])]).save(name)
+
+
 def roadmap(name):
     p = Picture("Where it is going", "Now: your phone, your tablet, trips that fill themselves and the TV. Next: storage on Android TV. Later: watching together.", 270)
     for i, (head, rows) in enumerate((("Now · v0.1.0", ("Trip, kids screen", "Trip fills itself", "Also on a tablet", "Film night on TV")), ("Next", ("Storage on", "Android TV", "Back home:", "where you were")), ("Later", ("Watch together", "on two tablets")))):
@@ -193,6 +200,6 @@ def roadmap(name):
     p.save(name)
 
 
-ready("ready"); queue("queue"); sealed("sealed"); keep("keep"); trip("trip"); fill("fill"); night("night"); flow("flow"); roadmap("roadmap")
+ready("ready"); queue("queue"); sealed("sealed"); keep("keep"); trip("trip"); fill("fill"); night("night"); flow("flow"); away("away"); roadmap("roadmap")
 start("start", "Three steps to watching without internet", "Install Offline Travel Cinema next to StreamCore, allow it once, and make a film available offline.", ("Install", "Next to", "StreamCore"), ("Allow", "Once, in", "one step"), ("Get ready", "Three dots,", "at a film"))
 versions("versions", "How a version reaches you", "Every change is tested, then signed after the owner approves, and then offered as a download that updates the installed app.", ("Tested", "Test build", "from develop"), ("Signed", "After approval", "by the owner"), ("Yours", "Updates your", "installed app"))

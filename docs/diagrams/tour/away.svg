@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" role="img" aria-labelledby="title description">
+<title id="title">Chosen on your phone, ready on the tablet</title>
+<desc id="description">Choose a film and a tablet on your phone. The tablet fetches the film itself and tells your phone when it is ready.</desc>
+<rect width="720" height="306" rx="22" fill="#0c1917"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="18" y="68" width="202.667" height="218" rx="14" fill="#192c28" stroke="#36584f" stroke-width="1"/>
+<text x="119.333" y="46" font-size="24" fill="#c0d3ca" font-weight="700" text-anchor="middle">1. On your phone</text>
+<rect x="81.3333" y="84" width="76" height="116" rx="16" fill="#0a1311" stroke="#a1e8c1" stroke-width="3"/>
+<rect x="107.333" y="91" width="24" height="4" rx="2" fill="#a1e8c1" stroke="none" stroke-width="0"/>
+<svg x="93.3333" y="100" width="52" height="58" viewBox="0 0 100 140" preserveAspectRatio="none"><rect width="100" height="140" rx="9" fill="#295170"/><circle cx="68" cy="38" r="19" fill="#ffde99"/><path d="M0 81L37 28L69 80L88 58L100 82V126H0Z" fill="#8fd2dd"/><path d="M0 68L29 90L68 62L100 99V132Q100 140 92 140H8Q0 140 0 132Z" fill="#11384c"/></svg>
+<rect x="89.3333" y="164" width="60" height="26" rx="13" fill="#a1e8c1" stroke="#a1e8c1" stroke-width="2"/>
+<text x="119.333" y="182.04" font-size="14" fill="#0c1917" font-weight="700" text-anchor="middle">Tablet</text>
+<text x="119.333" y="247" font-size="19" fill="#f2faf6" text-anchor="middle">a film, a season</text>
+<text x="119.333" y="272" font-size="19" fill="#f2faf6" text-anchor="middle">or the whole trip</text>
+<path d="M231.667 166l12 11l-12 11" fill="none" stroke="#a1e8c1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="258.667" y="68" width="202.667" height="218" rx="14" fill="#192c28" stroke="#36584f" stroke-width="1"/>
+<text x="360" y="46" font-size="24" fill="#c0d3ca" font-weight="700" text-anchor="middle">2. On the tablet</text>
+<rect x="294" y="98" width="132" height="88" rx="12" fill="#0a1311" stroke="#a1e8c1" stroke-width="3"/>
+<path d="M360 112v32m-13 -13l13 13l13 -13" fill="none" stroke="#a1e8c1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="320" y="162" width="80" height="9" rx="4" fill="#192c28" stroke="#36584f" stroke-width="1"/>
+<rect x="320" y="162" width="52" height="9" rx="4" fill="#a1e8c1" stroke="none" stroke-width="0"/>
+<text x="360" y="247" font-size="19" fill="#f2faf6" text-anchor="middle">it fetches</text>
+<text x="360" y="272" font-size="19" fill="#f2faf6" text-anchor="middle">the film itself</text>
+<path d="M472.333 166l12 11l-12 11" fill="none" stroke="#a1e8c1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="499.333" y="68" width="202.667" height="218" rx="14" fill="#192c28" stroke="#36584f" stroke-width="1"/>
+<text x="600.667" y="46" font-size="24" fill="#a1e8c1" font-weight="700" text-anchor="middle">3. You know</text>
+<rect x="562.667" y="84" width="76" height="116" rx="16" fill="#0a1311" stroke="#a1e8c1" stroke-width="3"/>
+<rect x="588.667" y="91" width="24" height="4" rx="2" fill="#a1e8c1" stroke="none" stroke-width="0"/>
+<path d="M588.667 128l9 9l16.5 -19.5" fill="none" stroke="#a1e8c1" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600.667" y="176" font-size="18" fill="#a1e8c1" font-weight="700" text-anchor="middle">Ready</text>
+<text x="600.667" y="247" font-size="19" fill="#f2faf6" text-anchor="middle">your phone hears</text>
+<text x="600.667" y="272" font-size="19" fill="#f2faf6" text-anchor="middle">when it is ready</text>
+</g>
+</svg>

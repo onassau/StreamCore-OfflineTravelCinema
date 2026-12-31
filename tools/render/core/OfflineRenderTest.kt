@@ -52,6 +52,8 @@ class OfflineRenderTest:RenderBase(){
         val known=OfflineShelf::class.java.getDeclaredField("sizes").apply{isAccessible=true}.get(OfflineShelf) as MutableMap<String,Long>
         work{val e=CatalogEngine(app);for(id in e.dao.activeIds(DemoProvider.SOURCE,"MOVIE")){val m=e.crypto.media(e.dao.playableRow(DemoProvider.SOURCE,"MOVIE",id)!!);known[offlineId(m)]=2_400_000_000}}
     }
+    /** The library opens on the shelf by itself when that was the last thing in it. */
+    private fun shelf(){if(ui.onAllNodesWithTag("offline-tile").fetchSemanticsNodes().isEmpty())tap("Offline")}
     @Test fun screens()=film{
         link();sizes();settle(6000)
         tap("Films");settle(5000);open("Asfaltkoning");shot("offline-film");tree("offline-film")
@@ -70,7 +72,7 @@ class OfflineRenderTest:RenderBase(){
         settle(5000);shot("offline-episodes");tree("offline-episodes")
         ui.onNodeWithTag("offline-season").performClick();settle(2000);shot("offline-season-menu");back()
         repeat(2){back()}
-        tap("Bibliotheek");settle(4000);shot("offline-library-entry");tap("Offline");settle(5000);shot("offline-library");tree("offline-library")
+        tap("Bibliotheek");settle(4000);shot("offline-library-entry");shelf();settle(5000);shot("offline-library");tree("offline-library")
         ui.onAllNodesWithTag("offline-tile")[0].performClick();settle(3000);shot("offline-sheet");back()
         ui.onAllNodesWithTag("offline-tile")[3].performClick();settle(3000);shot("offline-sheet-series");back()
         assertFalse(OfflinePreferences.save(app))
@@ -86,7 +88,7 @@ class OfflineRenderTest:RenderBase(){
         put(find("MOVIE","The Lattice 2"),null,OfflineState.LOADING,.64,3_100_000_000)
         val series=find("SERIES","Silent Orbit")
         for(n in 1..3)put(Media("silent-$n",DemoProvider.SOURCE,"Silent Orbit S01E0$n",MediaKind.EPISODE,"https://demo.streamcore.invalid/$n.mp4",seriesId=series.id,season=1,episode=n),series,OfflineState.READY,1.0,900_000_000)
-        settle(4000);tap("Bibliotheek");settle(4000);tap("Offline");settle(4000);shot("travel-start");tree("travel-start")
+        settle(4000);tap("Bibliotheek");settle(4000);shelf();settle(4000);shot("travel-start");tree("travel-start")
         ui.onNodeWithTag("offline-plan").performClick();settle(3000)
         ui.onNode(hasSetTextAction()).performTextReplacement(if(AppLanguage.code=="nl")"Reis naar Oostenrijk" else "Trip to Austria");settle(2000);shot("travel-plan");tree("travel-plan")
         assertEquals("All that is on its way comes along",5,OfflineTrips.state.value.trip!!.titles.size)
@@ -112,7 +114,7 @@ class OfflineRenderTest:RenderBase(){
     /** A film night: from the shelf to the list of screens and the remote. The TV itself is not here; what it would report is filled in. */
     @Test fun tv()=film{
         link();settle(6000);val m=find("MOVIE","Asfaltkoning");put(m,null,OfflineState.READY,1.0,2_400_000_000);settle(4000)
-        tap("Bibliotheek");settle(4000);tap("Offline");settle(4000);ui.onAllNodesWithTag("offline-tile")[0].performClick();settle(3000);shot("tv-sheet")
+        tap("Bibliotheek");settle(4000);shelf();settle(4000);ui.onAllNodesWithTag("offline-tile")[0].performClick();settle(3000);shot("tv-sheet")
         ui.onNodeWithTag("offline-tv").performClick();settle(5000);shot("tv-pick");tree("tv-pick");ui.onAllNodesWithTag("kept-note").assertCountEquals(1);back()
         @Suppress("UNCHECKED_CAST") val state=StreamTo::class.java.getDeclaredField("state").apply{isAccessible=true}.get(StreamTo) as kotlinx.coroutines.flow.MutableStateFlow<StreamToSession?>
         val item=StreamToItem(m,m.displayTitle(),listOf(m.url),0,ProfileContext.LOCAL,kept=KeptTitle("mkv"){null})
@@ -136,7 +138,7 @@ class OfflineRenderTest:RenderBase(){
         items.replaceAll{_,i->i.copy(state=OfflineState.READY,have=900_000_000,total=900_000_000)};revision++;settle(4000)
         val one=items.values.first{it.card.series.isNotBlank() && (it.card.season to it.card.episode)==first[0]};vm{it.editWatch(it.episodes.first{e->offlineId(e)==one.id},WatchEdit.SEEN)};settle(10000)
         assertEquals("What was watched goes and the next one comes",3,episodes().size);assertFalse(first[0] in episodes());shot("extras-after")
-        repeat(3){back();settle(1000)};tap("Bibliotheek");settle(4000);tap("Offline");settle(4000)
+        repeat(3){back();settle(1000)};tap("Bibliotheek");settle(4000);shelf();settle(4000)
         ui.onAllNodesWithTag("offline-tile")[1].performClick();settle(3000);shot("extras-sheet");tree("extras-sheet");ui.onNodeWithTag("offline-ahead-line").assertExists();back();settle(2000)
         ui.onNodeWithTag("offline-plan").performClick();settle(3000)
         work{OfflineTrips.plan(app,OfflineTrips.state.value.trip!!.copy(minutes=420,titles=emptySet(),language="nl"))};back();settle(2000);ui.onNodeWithTag("offline-trip").performClick();settle(3000);shot("extras-trip");tree("extras-trip")
@@ -172,7 +174,7 @@ class OfflineRenderTest:RenderBase(){
         ui.onAllNodesWithTag("away-send").onFirst().performClick();settle(2000);ui.onNodeWithTag("away-choice-1").performClick();settle(1000);ui.onAllNodesWithTag("away-send").onLast().performClick();settle(2000)
         val shows=OfflineAway.state.value.wishes.filter{it.kind=="SERIES"};assertEquals(2,shows.size);assertEquals("The next three",3,shows[0].ask.episodes.size)
         state(kelly,shows[0].id,PeerSyncState.APPLIED);answer(shows[0],shows[0].ask.episodes.map(AwayWire::code).mapIndexed{i,c->c to if(i==0)AwayState.READY else AwayState.QUEUED}.toMap());state(sam,shows[1].id,PeerSyncState.NO_KNOWLEDGE);settle(2000);shot("away-season-asked")
-        repeat(3){back();settle(1000)};tap("Bibliotheek");settle(4000);tap("Offline");settle(4000);shot("away-library");tree("away-library")
+        repeat(3){back();settle(1000)};tap("Bibliotheek");settle(4000);shelf();settle(4000);shot("away-library");tree("away-library")
         // Back home: what was watched on the tablet goes on here.
         val told=OfflineAway.state.value.shown.first{it.kind=="SERIES" && it.current!=null}
         assertEquals(1,work{OfflineAway.receive(app,AwayWire.REPORT,told.current!!.copy(places=mapOf("1x1" to AwayPlace(1_400_000,1_440_000,System.currentTimeMillis(),true),"1x2" to AwayPlace(600_000,1_440_000,System.currentTimeMillis()+1,false))).encode(),"SERIES",emptyList())}.applied)
