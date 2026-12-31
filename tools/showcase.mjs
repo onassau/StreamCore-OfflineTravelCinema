@@ -24,6 +24,14 @@ const panels={
   en:['Film night.<br>Without<br>a hitch.','Ready during the day, on the TV in the evening. From your own device, over your own Wi-Fi.']},
  sealed:{glow:['#0d7a55','#23305e'],phones:['own-shelf','offline-settings'],
   en:['Sealed.<br>And without<br>internet access.','Every film has its own key. The add-on cannot go online and never sees a password.']},
+ away:{glow:['#0f7f94','#4b2fb0'],phones:['away-sheet','away-ready'],
+  en:['Chosen on<br>your phone.<br>Ready on<br>the tablet.','The tablet fetches the film itself, and your phone hears when it is ready.']},
+ keep:{glow:['#8a5a1e','#23305e'],phones:['offline-menu','offline-settings'],
+  en:['An ordinary<br>file? Your call.','Save locally puts a title that is ready in a place you choose. Your screen lock asks first.']},
+ flow:{glow:['#4b2fb0','#0d7a55'],phones:['offline-film-ready-menu','own-shelf'],
+  en:['StreamCore<br>decides.<br>This app keeps.','Every button is in StreamCore. This app holds the films, sealed, and knows no address.']},
+ start:{glow:['#0d7a55','#0f7f94'],phones:['offline-film-menu','offline-library'],
+  en:['Link once.<br>Then two taps<br>per film.','StreamCore finds the add-on by itself and asks you once.']},
 }
 const phone=(name,i,n,h)=>{const mid=(n-1)/2,side=n===3?Math.abs(i-mid):0,w=h*411/891
  return `<div class="phone" style="width:${w}px;height:${h}px;z-index:${10-side};transform:translateY(${n===2?(i?34:-34):side?46:0}px) scale(${side?.86:1});margin:0 ${n===3?-w*.045:16}px"><img src="${data(path.join(screens,name+'.png'),'image/png')}"></div>`}

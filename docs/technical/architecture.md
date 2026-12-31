@@ -2,7 +2,9 @@
 
 Offline Travel Cinema keeps films and episodes on the device for [StreamCore](https://github.com/onassau/StreamCore). StreamCore decides **what** is kept and plays it. This app decides **when** it comes in, and stores it sealed.
 
-![StreamCore opens the stream and passes on the content; this app stores it sealed and gives it back to the player.](diagrams/tour/flow.svg)
+<img src="../images/showcase/flow.webp" alt="StreamCore decides, this app keeps. The menu of a film in StreamCore, and the storage of the add-on." width="100%">
+
+![StreamCore opens the stream and passes on the content; this app stores it sealed and gives it back to the player.](../diagrams/tour/flow.svg)
 
 ## Who does what
 
