@@ -9,7 +9,7 @@ gradle -I tools/render/own/own.init.gradle.kts -Drender.own="$PWD/tools/render/o
   -Drender.posters="$(realpath ../StreamCore/Demo-data/posters)" :app:testDebugUnitTest --tests '*OwnRenderTest'
 ```
 
-StreamCore with a shelf in memory in the place of this app. It uses the render test of the [Metadata Companion](https://github.com/onassau/StreamCore-MetadataCompanion/tree/develop/tools/render); run it in the StreamCore checkout:
+StreamCore with a shelf in memory in the place of this app. It uses the render test of the [Metadata Companion](https://github.com/onassau/StreamCore-MetadataCompanion/blob/develop/tools/render); run it in the StreamCore checkout:
 
 ```sh
 gradle -I ../StreamCore-MetadataCompanion/tools/render/render.init.gradle.kts \
