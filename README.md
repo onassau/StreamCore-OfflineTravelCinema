@@ -4,6 +4,7 @@
 
 **Your films. Ready before you leave.**
 
+[![Signed release](docs/badges/release.svg)](https://github.com/onassau/StreamCore-OfflineTravelCinema/releases/tag/v0.1.0)
 [![Development version](docs/badges/development.svg)](https://github.com/onassau/StreamCore-OfflineTravelCinema/tree/develop)
 [![Android CI (develop)](https://github.com/onassau/StreamCore-OfflineTravelCinema/actions/workflows/android.yml/badge.svg?branch=develop)](https://github.com/onassau/StreamCore-OfflineTravelCinema/actions/workflows/android.yml)
 
@@ -13,12 +14,12 @@ An add-on for [StreamCore](https://github.com/onassau/StreamCore/tree/develop#re
 | | Stable | In development |
 | --- | --- | --- |
 | Branch | [`main`](https://github.com/onassau/StreamCore-OfflineTravelCinema/tree/main) | [`develop`](https://github.com/onassau/StreamCore-OfflineTravelCinema/tree/develop) |
-| Version | not published yet | **v0.1.0** (build 2) |
-| Get it | – | [Test build](https://github.com/onassau/StreamCore-OfflineTravelCinema/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess) |
-| What’s new | – | [Changes in v0.1.0](CHANGELOG.md#v010--ready-before-you-leave-development--build-2) |
+| Version | **v0.1.0** (build 2) | **v0.1.0** (build 2) |
+| Get it | [**Download the app**](https://github.com/onassau/StreamCore-OfflineTravelCinema/releases/tag/v0.1.0) | [Test build](https://github.com/onassau/StreamCore-OfflineTravelCinema/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess) |
+| What’s new | [Changes in v0.1.0](CHANGELOG.md#v010--ready-before-you-leave-signed-release--build-2) | [Changes in v0.1.0](CHANGELOG.md#v010--ready-before-you-leave-signed-release--build-2) |
 <!-- /version -->
 
-There is no signed release yet; you can try the test build. [How that works](docs/guide/installation.md#test-builds)
+New here? Go to [Get started](#get-started). Do you have the test build? Remove it first; that also deletes the films in it. [How that works](docs/guide/installation.md#from-a-test-build-to-the-release)
 
 | | |
 | --- | --- |
@@ -121,20 +122,22 @@ Link it once. After that it is two taps per film.
 
 ![Install next to StreamCore, allow once, open the three dots at a film.](docs/diagrams/tour/start.svg)
 
-1. **Install.** You need the test build of this app and the test build of StreamCore; the stable StreamCore does not know this add-on yet. [Step by step](docs/guide/installation.md)
+1. **Install.** Put [this app](https://github.com/onassau/StreamCore-OfflineTravelCinema/releases/tag/v0.1.0) next to [StreamCore v0.9.3](https://github.com/onassau/StreamCore/releases/tag/v0.9.3). [Step by step](docs/guide/installation.md)
 2. **Connect.** Open StreamCore. It finds the add-on; choose **Trust and pair**.
 3. **Choose a film** and tap **Make available offline**.
 
 ## Latest release notes
 
-**v0.1.0 (build 2), in development**
+**v0.1.0 (build 2), stable, 31 December 2026**
+
+The first release.
 
 - Films, episodes and whole seasons ready without internet, in two taps.
 - It waits for Wi-Fi, goes on after an interruption and never gets in the way of somebody who watches.
 - Stored encrypted, by an app without internet access.
 - Trips, the kids screen, film night on the TV and titles on another device, together with StreamCore.
 
-Getting films ready, saving locally and playing on the TV were tried on a real phone on 31 December 2026. Trips, the kids screen and another device were tested on a test device only. [What is tested](docs/technical/testing.md) · [All changes, version by version](CHANGELOG.md)
+Getting films ready, saving locally and playing on the TV were tried on a real phone on 31 December 2026, with test builds. Trips, the kids screen and another device were tested on a test device only. [What is tested](docs/technical/testing.md) · [The full release notes](docs/releases/v0.1.0.md) · [All changes, version by version](CHANGELOG.md)
 
 ## Privacy
 

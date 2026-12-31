@@ -51,7 +51,7 @@ Choose a language on the trip page; without it, the language you set in the play
 
 ## Limits
 
-- It is part of the development versions, from StreamCore build 123, and filling a trip from build 126.
+- Released with v0.1.0 and StreamCore v0.9.3. In test builds of StreamCore it is there from build 123, and filling a trip from build 126.
 - The departure check and the kids screen still have to be tried on a real trip.
 
 ## Related

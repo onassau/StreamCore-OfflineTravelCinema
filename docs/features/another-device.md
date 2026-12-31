@@ -54,7 +54,7 @@ There goes: which title, as a token that only means something to a device with t
 
 ## Limits
 
-- It is part of the development versions. Not tested between two physical devices yet.
+- Released with v0.1.0 and StreamCore v0.9.3. Not tested between two physical devices yet.
 - Titles are never copied from one device to the other: each fetches from its own subscription.
 
 ## Related
