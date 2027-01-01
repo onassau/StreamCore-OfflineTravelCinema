@@ -122,7 +122,7 @@ Link it once. After that it is two taps per film.
 
 ![Install next to StreamCore, allow once, open the three dots at a film.](docs/diagrams/tour/start.svg)
 
-1. **Install.** Put [this app](https://github.com/onassau/StreamCore-OfflineTravelCinema/releases/tag/v0.1.0) next to [StreamCore v0.9.3](https://github.com/onassau/StreamCore/releases/tag/v0.9.3). [Step by step](docs/guide/installation.md)
+1. **Install.** Put [this app](https://github.com/onassau/StreamCore-OfflineTravelCinema/releases/tag/v0.1.0) next to [StreamCore v0.9.4](https://github.com/onassau/StreamCore/releases/tag/v0.9.4). [Step by step](docs/guide/installation.md)
 2. **Connect.** Open StreamCore. It finds the add-on; choose **Trust and pair**.
 3. **Choose a film** and tap **Make available offline**.
 

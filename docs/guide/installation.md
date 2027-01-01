@@ -9,7 +9,7 @@ Connect it once. After that it is two taps per film.
 ## Before you begin
 
 - A phone or tablet with Android 10 or later, and room for your films. 500 MB always stays free for the device.
-- [StreamCore v0.9.3](https://github.com/onassau/StreamCore/releases/tag/v0.9.3). The older release v0.8.1 does not know this add-on.
+- [StreamCore v0.9.4](https://github.com/onassau/StreamCore/releases/tag/v0.9.4). The older release v0.8.1 does not know this add-on.
 - Your own subscription in StreamCore, or the demo.
 
 ## Installing
@@ -57,8 +57,8 @@ A test build has the newest functions first, and faults too. It is not a release
 <!-- versions -->
 | App | Signed release | Development version | Test build |
 | --- | --- | --- | --- |
-| [StreamCore](https://github.com/onassau/StreamCore/tree/develop) | [v0.9.3 (build 169)](https://github.com/onassau/StreamCore/releases/tag/v0.9.3) | [see its develop branch](https://github.com/onassau/StreamCore/tree/develop#readme) | [latest from develop](https://github.com/onassau/StreamCore/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess) |
-| [Metadata Companion](https://github.com/onassau/StreamCore-MetadataCompanion/tree/develop) | [v0.8.6 (build 28)](https://github.com/onassau/StreamCore-MetadataCompanion/releases/tag/v0.8.6) | [see its develop branch](https://github.com/onassau/StreamCore-MetadataCompanion/tree/develop#readme) | [latest from develop](https://github.com/onassau/StreamCore-MetadataCompanion/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess) |
+| [StreamCore](https://github.com/onassau/StreamCore/tree/develop) | [v0.9.4 (build 178)](https://github.com/onassau/StreamCore/releases/tag/v0.9.4) | [see its develop branch](https://github.com/onassau/StreamCore/tree/develop#readme) | [latest from develop](https://github.com/onassau/StreamCore/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess) |
+| [Metadata Companion](https://github.com/onassau/StreamCore-MetadataCompanion/tree/develop) | [v0.8.7 (build 29)](https://github.com/onassau/StreamCore-MetadataCompanion/releases/tag/v0.8.7) | [see its develop branch](https://github.com/onassau/StreamCore-MetadataCompanion/tree/develop#readme) | [latest from develop](https://github.com/onassau/StreamCore-MetadataCompanion/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess) |
 | [Synced Devices Mesh](https://github.com/onassau/StreamCore-SyncedDevicesMesh/tree/develop) | [v0.8.2 (build 25)](https://github.com/onassau/StreamCore-SyncedDevicesMesh/releases/tag/v0.8.2) | [see its develop branch](https://github.com/onassau/StreamCore-SyncedDevicesMesh/tree/develop#readme) | [latest from develop](https://github.com/onassau/StreamCore-SyncedDevicesMesh/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess) |
 | [Offline Travel Cinema](https://github.com/onassau/StreamCore-OfflineTravelCinema/tree/develop) | [v0.1.0 (build 2)](https://github.com/onassau/StreamCore-OfflineTravelCinema/releases/tag/v0.1.0) | **v0.1.0 (build 2)** | [latest from develop](https://github.com/onassau/StreamCore-OfflineTravelCinema/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess) |
 <!-- /versions -->
